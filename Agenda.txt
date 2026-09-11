@@ -1,0 +1,674 @@
+FIRMWARE C17
+
+PROBLEMI NOTI
+
+	- Potenziale problema in elaborazione inseguimento finestra calibro: l'analisi della compressione viene "prenotata" da Run
+		quando termina l'esecuzione di un vettore avente il flag gage_on attivo e il valore corrente di compressione esce dalla finesta.
+		L'effettivo inseguimento viene però fatto in exec_iso in fase di post-elaborazione dei vettori.
+		==> PROBLEMI:
+		1) differenza temporale tra le due gestioni: tra quando viene "prenotato" l'aggiustamento e quando viene eseguito può esserci la perdita
+			di contatto o l'allarme integrità
+		2) il controllo può essere prenotato solo alla fine di vettori ==> se il vettore in esecuzione è lungo non c'è modo di inseguire una variazione Z intermedia
+		==> POSSIBILE SOLUZIONE: abilitare il controllo contatto a livello globale, attivo in Run/Jog e distinguerlo dall'esecuzione del vettore corrente.
+			In caso di superamento della finestra l'esecuzione viene subito interrotta e l'aggiustamento eseguito
+		
+---------------------------------------------------------------------------------------------------------------------------------------
+
+14-05-2026
+				Correzione invio Fault, Fault_p e Fault_s, status e flag_fifo_iso fuori dal filtro 200ms di Polling
+
+
+01-12-2025		Correzione sollevamento mandrini TRS, sollevava T1->T4 ma T4 è anche la lama! Quindi in accensione lama prima la
+				sollevava poi la riabbassava! Aggiunto controllo che testa l'abilitazione del T4
+				
+				Da FDC: aggiunto flag_seq_elab nella valutazione agg_nro_vettori: precedentemente non c'era e a causa di
+				ciò poteva capitare che se una sequenza di G1 veniva interrotta da una G52 Z0 (vedi caso di
+				svincoli eccessivi in PigrecoGold, una successiva sequenza di G0 poteva agganciarsi alla precedense
+				seq. di G1 riducendone la velocità.
+				Valutando anche flag_seq_elab  chiude su agg_nro_vettori eventuali sequenze attive che non
+				devono continuare
+	
+
+19-11-2025		Implementato remapping assi W->V, U->W
+
+20-10-2025		Implementato blocco elaborazione ISO da M200.x S
+
+16-10-2025		Compilazione
+
+15-10-2025		Correzione a precedente modifica gestione G code decimali, si era rotto il funzionamento delle G54!!!
+				Inserita la funzionalità che non converte in maiuscolo i comandi #...
+				Correzione bug su richiami tastatura, non considerava inversione del segno asse B su M123.1 YJB...
+
+03-10-2025		Implementato comando G53.1 da FDC
+				Implementata parametro tastatore di massima ricerca in allineamento lastra e mappatura 
+
+04-08-2025		Importata da FDC le modifiche che evitano l'applicazione di G54 se è attivo l'allineamento lastra
+
+07-07-2025		Inserita opzione debug per scrivere il valore della correzione calcolata su M123.1
+
+30-06-2025		Inserita opzione per mascherare il controllo della porta e del selettore come precondizione per effettuare aggancio/sgancio cono manuale
+
+18-06-2025		Protetto l'aggancio/sgancio con controllo selettore modale in settings
+
+05-06-2025		Aggiunta gestione compensazione eccentricità diamantatrice standard o99
+
+26-05-2025		Aggiunta gestione stato_ciclo, e stato_inerziali_attivi. Aggiunti reference relativi ai semafori
+
+14-05-2025		Ricompilazione su nuovo PC
+
+11-03-2025		Rimossa gestione opt_rpe che inibiva il recupero assi da M299 in modo che lo faccia sempre
+
+07-03-2025		Modificata funzione Send_Pos_Assi per inviare anche le posizioni correnti se la distanza rimanente è abilitata
+
+05-03-2025		Correzione dopo rimozione funzione V_Arresto, che era utilizzato su M460 accensione/spegnimento lama da sottoprogramma
+				Questo comando era usato in oliatura e richiamando V_Arresto spegneva (male) la lama. Ora indirizzato su reference controllo
+				motore
+
+04-03-2025		Aggiunto skip su tastatura attiva del comando M13
+
+28-02-2025		Superata dimensione area memoria firmware, iniziata pulizia delle funzioni non utilizzate!
+
+27-02-2025		Correzione M123.1 che risultava differente dall'implementazione F16
+
+16-01-2025		Implementazione messaggio timer e contatore pezzi a fine ciclo, modificata gestione precedente intendendola come timer pezzo
+				Nuovo comando di invio timer ciclo RxTx_tpc
+
+17-12-2024		COmpilazione
+
+15-12-2024		DA F16:
+				Implementazione set stato attesa carico su M1000 W che coinvolga il bit area caricata
+				Implementazione timeout attesa carico globale attivo attivo durante lo stato attesa carico e che setta bit Alm2_load_timeout di Alarms2
+				Implementazione allarme su bit Alm2_load_timeout che setta fault se non mascherato dal controllo allarmi
+				Tutti i comandi di attesa carico settano quindi lo stato di attesa carico, per i carichi gestiti da M200 va impostato il cambio di stato
+				con il comando M200 M735. Modificata gestione M735 in modo che di default resetti attesa carico a fine sottoprogramma, in alternativa per
+				un controllo puntuale usare M735.1
+				Implementazione allarmi Alarms2 (RxTx_Alarms2)
+				Aumentata pos_intermedia_cage su comando ricerca contatto calibro. Precedentemente era 0.2 ma è probabilmente è capitato che la compressione del probe fosse
+				maggiore in assenza di contatto. Provato quindi ad aumentare la compressione richiesta a 1mm
+				
+11-12-2024		Implementazione M735 sottoprogramma M200 per set/reset stato carico
+
+02-12-2024		Implementazione incremento automatico contapezzi su M1000 che setta il bit area completata (BIT_AREA_COMPLETATA) su registro dove il bit non 
+				era precedentemnte attivo. Aggiunta anche la relativa opzione ATP_M1000_AREA_COMPLETED attiva a 1 per settare l'incremento contapezzi su M1000
+				
+20-11-2024		Compilazione
+
+13-11-2024		Trovato e corretto bug su M217: il passaggio allo stato di Pausa o Emergenza causa comunque l'incremento del contapezzi!
+
+08-11-2024		Correzione controllo quota calibro in RUN, usava un dato sbagliato come quota di lettura corrente
+				Corretto svincolo G0 su M264
+
+04-11-2024		Aggiunta gestione Load_Turret_ACS(); anche a diamantatrice monoutensile
+
+29-08-2024		Corretta gestione foratura interpolata tramite l'esplisione in segmenti in presenza di archi troppo piccoli
+
+20-06-2024		Corretta gestione allarme azionamenti lama: va controllata come su FDC solo su accensione!
+
+29-05-2024		Corretto bug su attivazione spray multimandrino T4
+
+28-05-2024		Modificata gestione selezione multimandrino in Jog con accensione basata su nts invece di ntc
+
+14-05-2024		Aggiunta gestione check e timeout C+D su M550 sottoprogrammi. Se imposto C e D>0 ==> Attende il valore attivo del reference per il tempo indicato in D
+				
+
+13-05-2024		Correzione selezione torretta per preset da Jog su multimandrino, basata su nts anzichè ntc
+
+09-05-2024		Implementata F25, differenziate condizioni di uscita Run, Pausa, Jog da subp per non alzare Z.
+				Aggiunta gestione mandrino 4 su multimandrino
+				Correzione gestione torretta selezionata in fase di accensione M3/M4 su multimandrino, non usava il valore di T precedentemente settato
+				ma quello di ntc...
+
+15-04-2024		Corretta gestione ricircolo menu, causava impinatamento scheda scorrendo main menu oltre il menu di reset display
+
+08-04-2024		Individuato BUG gestione lettura calibro con delay causato da una moltitudine di bug:
+				1-la fifo di acquisizione dal calibro non veniva reinizializzata quando vuota: se ad un certo punto
+					in==out e il nuovo vettore abilitato alla lettura calibro era di molto successivo a out ==> quel vettore
+					diventava il nuovo in e iniziava a elaborare i dati dal vecchio out al nuovo in, che potenzialmente conteva vettori spuri
+				2-quando il punto precedente capitava poteva essere compreso nell'intervallo il vettore LetturaQuotaCalibro che ha tutte le
+					caratteristiche di un vettore inserito da Run con lettura abilitata, ma ha già auxint=0 (a conferma del fatto che
+					non ne va gestito il ritardo in quanto viene già gestito dalla sua esecuzione in exec_iso
+				3-quando il vettore LetturaQuotaCalibro finiva in nella fifo lettura calibro elaborata nella gestione encoder
+					veniva fatto un confronto tra time_counter e il timestamp salvato in auxint (che viene sommato al delay calibro).
+					Il confronto è del tipo: "if(time_counter > auxint+delay) acquisisci valore e incrementa fifo".
+					Tipicamente nel caso in cui auxint per l'errore 2 valeva 0 ==> la condizione "time_counter > auxint+delay" era sempre verificata
+				4-quando però time_couter ricircola e diventa negativo, il confronto 3 fallisce sempre, per intere ore e l'elaborazione della fifo
+					di lettura calibro si interrompe indefinitamente, rompendo oltretutto la funzione di compensazione di Z del calibro
+				5-quando gli eventi precedenti si verificavano il calibro perdeva progressivamente contatto con il materiale. Questo evento
+					verificandosi lentamente portava il valore plg a stabilizzarsi a 0.112mm, non sufficiente a causare l'allarme perdita contatto!
+				6-inoltre non veniva verificata la perdita contatto in Run !		
+			
+				==>
+				
+				-sistemata gestione fifo cage, ora se inserisce un vettore in fifo vuoto reimposta il puntatore di out sul nuovo dato
+				-sistemata elaborazione fifo in encoder, se auxint == 0 ==> salta attesa e procede con la fifo
+				-azzerati vettori ControlloContattoCalibro e LetturaDatiCalibro quando inseriti in fase di elaborazione iso
+				-impostato QUOTA_ALLARME_CONTATTO a 0.2
+				-aggiunto controllo QUOTA_ALLARME_CONTATTO in Run
+				
+				
+02-04-2024		Compilazione
+
+28-03-2024		Implementato \flash=-1 per annullare il caricamento firmware
+
+15-03-2024		Modificato check integrità utensile, con ATC non controllava la presenza cono. Qualora sdc==0 e ntc==utensile da controllare
+				andava direttamente a fare il preset, salvo uscire con errore per torretta assente
+				
+08-03-2024		Aggiunto flag per svincolare a Z0 durante allinea lastra nel passaggio tra i fori
+
+20-02-2024		Inizio correzione applicazione mappatura a movimenti arco
+				Aggiunto menu per resettare il display in caso problemi di visualizzazione
+
+07-02-2024		Provato a portare il comando di ricerca zero encoder asse V da FDC ma fallito. La diamantatrice gira troppo lenta nella ricerca zero encoder.
+				Ho verificato che su C17 lo zero encoder viene mappato sul sensore, quindi la ricerca sensore su V funziona. Tuttavia penso che lasciando 
+				abilitato anche la ricerca zero encoder finisca per ricercarlo due volte, di cui la seconda lentamente. Inoltre (non so se su tutte le macchine)
+				la diamantatrice del cliente (Topazio) girava in una sola direzione, quindi se nella fase di ricerca zero encoder (superata la fase di recerca sensore)
+				non trova l'encoder già attivo, doveva fare un ulteriore giro in avanti!
+				
+
+21-12-2023		Aggiunti custom parameter come registri accessibili in lettura da reference
+
+20-12-2023	*	Versione
+
+19-12-2023		Mascherato opportunamente movimento assi non presenti in modo da non generare movimenti lentissimi in esecuzione ISO
+				richiesta pervenuta da Moris (Lux Agordo) dopo aggiornamento firmware C17 TRS
+
+29-11-2023		Aggiunta opzione R a M701 su sottoprogramma M200 per consentire movimento relativo della lama durante oliatura
+				Aggiunto comando M460 per accensione lama in oliatura
+
+16-11-2023		Correzione preset calibro in Jog, non alzava la lama!
+
+08-11-2023		Implementazione stato di attesa carico su M217
+
+31-10-2023		Gestione arresto per decelerazione su movimento piccoli: riducendo la % capitava che il calcolo di arresto creasse una condizione anomala
+				in cui lo spazio di decelerazione riultasse insufficiente, mettendo in run in decelerazione continua. Raggiunta la Va = 0 con continua
+				richiesta di decelerazione la macchina si fermava. Ho modificato il controllo definendo due tipologie di decelerazione:
+				una per arresto, in cui imposta la velocità 0 come target, una in cui analizza la velocità target richiesta e se non nulla imposta
+				come vin=0.1 la velocità minima raggiungibile
+				Corretto bug su M254: non venivano eseguiti i cambi utensile già preparati su vettore. Di conseguenza i cacoli della posizione erano errati!
+				Tutti i comandi preparati vanno cmq eseguiti, il filtro va messo in fase di GetIso semmai.
+
+23-10-2023		Compilazione
+
+20-10-2023		Aggiunte opzioni per abilitazione incremento contatore cicli (paremetro atp = abilitazione timer produzione)
+
+06-10-2023		Aggiunta variabile num_cuttings per controllare il numero di G1 eseguite da Exec iso prima del M217, questo
+				per capire se incrementare o meno il contatore cicli!
+
+03-10-2023		Rimosso movimento a 0 dell'asse C in Lama_Off
+
+02-10-2023		Inizio importazione PosAssi da FDC: da finire, manca la gestione del movimento non bloccante su run ausiliario
+
+25-09-2023		Aggiunti sottoprogrammi IDLE
+
+21-09-2023		Importate modifiche a timer produzione da FDC
+				Importato controllo allarme stato mandrino
+
+14-09-2023		Aggiunto arresto sottoprogrammi non bloccanti su funzione Arresto
+
+13-09-2023		Correzione della nuova gestione spray su preset che comportava il mancato spegnimento del soffio dopo il primo contatto su allinea lastra
+				Corretta gestione pompa a vuoto su pompa automatica di vecchia concezione. Aggiunta configurazione flv flv_pompa_automatica
+
+30-08-2023		Include gestione particolare degli spray su mappatura lastra (preset) al fine di consentire la gestione del soffio a monte del comando
+				M501 senza che la funzione di mappatura lo spenga.		
+				
+26-07-2023		Implementazione funzione di scalatura Y su allinea lastra
+
+06-06-2023		Correzione gestione LAMA su pausa, mancava
+
+23-05-2023		Aggiunto asse A a funzione homing zero encoder per operazioni di test Stefano su schede nuove e rigenerate
+
+23-02-2023		Aggiunta gestione dell'opzione no svincolo da pausa su GM_PAUSA per non sollevare mandrini pneumatici
+
+22-02-2023		Importato da FDC correzione a gestione encoder in fase di home: riabilitato controllo encoder prima del recupero posizione da zero encoder. In questa fase la posizione assi deve essere già
+				stata azzerata ==> non dovrei avere un errore encoder attivo...
+				Importata inoltre gestione asm allarmi encoder, con utilizzo del flag encoders_status dove ciascun bit riporta la condizione di allarme del corrispondente asse
+				
+17-02-2023		Corretta condizione in cui non aggiornava la visualizzazione della posizione assi nel telecomando:
+				in caso di richiesta aggiornamento veniva settato per Opos il valore -10000 che convertito in gradi di A
+				corrispondeva a -0.014, appena l'asse A veniva posizionato a questo angolo esatto, la vista non veniva più
+				aggiornata!
+				
+03-02-2023		Correzione azzeramento offset attivi in M254 e M254
+
+02-01-2023		Prima versione C17 con ricircolo della flash
+
+22-12-2022		Rimosso salva parametri da Machine_Time e sostituito con incremento variabile req_agg_flash
+
+21-12-2022		Trovato gravissimo problema di calcolo posizione asse V, l'indice idx_vgiri era sbagliato!
+
+16-12-2022		Aggiunto invio messaggio s Skipper su M217 per abilitare funzioni PigrecoGold
+
+24-11-2022		Aggiunta implemetazione M95 A
+
+03-11-2022		Modificata gestione modbus per forzare la riscrittura delle uscite ogni 10 letture degli ingressi
+
+27-06-2022		Compilazione e verificata pompa vuoto senza trascinalastra
+				Correzione gestione asse Lama (per controllo sensore e UP/DW in fase di home)
+				Aggiunta reference Yumi mancanti
+
+26-09-2022		Importata da FDC controllo pompa a vuoto, aggiunti reference
+
+20-09-2022		Aggiunto come su FDC controllo compressione calibro e contatto tastatore su punto di inizio ricerca contatto		
+
+13-09-2022		Trovato baco su M1000: veniva trasferito l'intero valore di function_iso su flag_assi della struttura VETTORE
+				e a seguito della modifica del 26-08-2022 il flag per I_funct andava a sovrapporti a cage_on_c col risultato che la macchina
+				andava in trasmissione dati calibro dopo l'esecuzione di M1000 !
+				Il problema è che tra flag variabili e flag movimento ci sono più di 32 condizioni ==> ho dovuto al momento riassegnare un po'
+				di define e garantire che alcuni flag variabili (comunque non usati in execiso) non passino in flag_assi.
+				Ho comunque creato un vettore movimento dedicato a M1000 in modo da passare in dati in exec iso più agevolmente
+				PARZIALMENTE TESTATO SU SCHEDA DEBUG!
+
+02-09-2022		Importato da FDC nuovo comando G32/33 foratura interpolata
+
+26-08-2022		Trovato bug atavico! X_funct era assegnato a 2 !!!! Ma su codice proveniente da FDC veniva usato
+				indifferentemente al flag xmove_c che invece vale 1!!!
+				Questo comportava che su tastatura M264 in presenza di solo movimento X non venisse prodotto il vettore!
+				Copiata la definizione di X_funct come da FDC.
+				Trovata mancata corrispondenza tra la definizione di alcune rq_ SCNC vs FDC vs Skipper, in particolare rq_jma si sovrapponeva al preset!
+				
+09-06-2022		Ritorno del Fault attivo da Subprogram_AttesaSequenza poichè causava uscita da esecuzione sottoprogramma impedendo l'esecuzione della sezione di allarme
+				dell'homing in caso di fault generato da Gruppo_Mandrino(GM_ARRESTO) con mandrino pneumatico
+				Importata gestione default sottoprogrammi, if innestati, nuove variabili sottoprogammi, ecc
+
+13-05-2022		Importato da FDC gestione offset e preset dell'accessorio in uso in Jog.
+
+12-05-2022		Corretta gestione diamantatrice non cambio utensile su asse C, importata gestione pulsante Pc per passaggio ad asse C
+				Importata modifica relativa all'invio del fault corrente prima del cambio di stato
+
+15-03-2021		Aggiunte funzionalità timer produzione
+
+31-01-2021		Compilazione
+
+13-12-2021		Importata da FDC la gestione dei nebulizzatori: DA TESTARE!!!!!
+
+1-12-2021		Importato da FDC: Trovato bug nella gestione ritardo acquisizione calibro lineare! L'assegnazione dei puntatori
+				cage_fifo_in e cage_fifo_out poteva causare accesso in memoria spuria in caso di interrupt
+				concomitante all'assegnazione stessa! Inserito controllo per puntatori nulli nella routine
+				di aggiornamento encoder e gestito timer cage_delay su primo punto direttamente in Exec_Iso
+				mentre prima configurava i puntatori in modo che fosse eseguito dalla routine di aggiornamento
+				encoder
+				Importata da FDC anche gestione M123.2 (verifica tastatura) e M124.2 (verifica distanza). Con questo ho dovuto anche importare
+				la gestione function_iso_value e pt_rel
+
+
+11-11-2021		Corretto controllo integrità utensile che non deve settare stato integro per utensile controllato da Yumi!
+
+05-11-2021		Aggiunti controlli a numero procedure ISO in fase di caricamento file
+				Aumentato il numero di procedure da 10 a 20
+
+08-10-2021		Corretto cage_zrapido al posto di probe_zrapido su M256_Cage_UP
+
+06-09-2021		Aggiunto reset di SPD_flag su accensione
+
+06-08-2021		Aggiunta opzione per andare in emergenza anche in presenza di errori di livello pausa
+				Aggiunto specifico controllo chk_inverter nei casi in cui viene controllato chk_spindle come allarme-pausa. In questo modo l'allarme inverter
+				genera sempre emergenza!
+
+17-06-2021		Correzione impostazione F su vzi
+
+16-06-2021		Importazione gestione variazione velcità interpolate tramite Kinterp_max/Kinterp_fin da F16
+
+11-06-2021		Correzione memorizzazione Err
+
+22-04-2021		Corretto bug per scarico torretta T0 M6
+
+13-01-2021	*	Importato da FDC GM_ARRESTO_ACS per sollevare tastatori su stop operatore, pausa+stop, operazioni CU Jog
+
+17-08-2020		Aggiunto parametro tolleranza controllo integrità utensile a M760
+
+30-07-2020 	*	Corretto invio risultato preset utensile personalizzato, abilitato di default il salvataggio in flash dopo il preset
+
+29-07-2020	*	Un baco faceva scaturire la risposta sullo stato del checksum solo all'azzeramento del contatore caratteri del blocco in
+				ricezione, e se questo diventava negativo a causa della ricezione di caratteri di comandi \... il messaggio \rxb non veniva mai inviato.
+				Skipper/Commander in assenza di ricezione del \rxb lo richiedevano tramite \iso? a cui il fw risponde sempre con \rxb=<indice blocco corrente>,
+				interpretato da Skipper/Commander come ricezione avvenuta correttamente!!!!
+				Tutto ciò poteva determinare su file di dimensione inferiore ad un blocco (4KB) la condizione che il FW aveva scartato i dati, Skipper\Commander
+				lo avevano preso per buono, la fifo veniva chiusa e la macchina messa in RUN su memoria ISO vuota: elabora_dati_iso esce subito per 
+				controllo if(isof_blk_out == isof_blk_in) return;
+				Per ora ho risolto l'eventualità di arrivo di comandi \... interlacciati al blocco ISO a livello di Commander tramite l'accesso al canale
+				di comunicazione controllato da mutex, e a livello FW tramite la modifica della condizione di invio dello stato del checksum non più
+				al raggiungimento del conteggio esattamente a 0, ma alla condizione <=0.
+				Resta in piedi un problema: se durante la TX del blocco ISO si verifica una condizione di errore e alcuni byte vengono persi, il contatore non
+				arriva a 0 e la richiesta \iso da parte di Skipper/Commander si conclude sempre con segnalazione \rxb=<val> con val>0 interpretato come
+				ricezione OK.
+
+28-07-2020	*	Rimosso fine_elab_iso per emersione altri problemi (macchina che non parte in ciclo)
+
+23-07-2020	* 	Provo a interrompere la generazione ISO su M2.1
+
+16-07-2020	*	Copiata gestione ricezione dati ISO da FDC per bachi su L1 connessa a commander: il contatore blocchi ricevuti risultava sbagliato
+				con conseguente overflow della memoria ISO e lettura di dati errati
+				Prove fatte su L1 COMET-13241
+
+17-06-2020	*	Trovato baco C17: in Jog con movimento <1mm dipendentemente dalla risoluzione dell'asse accade che non lo muove in quanto
+				si determina una condizione per la quale deve completare il movimento a step (Sr!=0) ma la conversione della velocità corrente in
+				livelli da 0 come risultato intero ==> l'asse risulta ancora in movimento (Sr!=0 Ve!=0 ma movimento in livelli==0) ==> non gestisce
+				nuovi eventi del voltantino. La soluzione, già presente in F16, consiste nel forzare il movimento ad almeno 1 livello nel movimento a
+				step quando Sr!=0 ma il movimento corrente==0
+
+04-06-2020	*	Aggiunto flag S a tutti i comandi M1000: sospende l'elaborazione ISO fino all'esecuzione del corrispondente vettore.
+				Questa funzionalità è stata aggiunta per anomalia segnalata da Edoardo De Poi quando su L1 lavora con tastatura solo aste DX o solo SX: i Jump che saltano
+				le porzioni dell'asta non lavorata saltano pure l'elaborazione delle tastature e se l'elaborazione ISO di una successiva porzione di asta non lavorata
+				(che verrà saltata) include il richiamo tastatura viene generato un errore! Bloccando l'elaborazione ISO si evita che vengano pre-elaborate porzioni
+				non coinvolte nel ciclo
+
+13-02-2020		Compilazione
+
+19-11-2019	*	Cambiata gestione S_spindle_speed (comando S iso senza M), precedentemente settava direttamente analogica, ora richiama Set_Spindle_Speed
+				Aggiunto comandi a M200:
+					M762 (ricerca sensore di preset) importato da FDC
+					M763 impostazione analogica mandrini: può essere utilizzato per accendere un utensile personalizzato che usa l'analogica mandrini
+
+04-11-2019	*	Aggiunta gestione per una satinatrice analogica (prima versione in cui era stata implementata). Aggiunto reference per motore ON/OFF con settaggio analogica.
+				DA TESTARE
+
+31-10-2019	*	Corretto baco nella ricerca zero diamantatrice!!! Su SCNC la risoluzione encoder di V è di 16 impulsi giro ==> lo zero encoder ha 22 gradi di ampiezza
+				e simulava nella C14 un sensore induttivo. Veniva fatto movimento a "100" in ricerca sensore, quindi movimento a 5 in uscita da sensore (nella stessa
+				direzione perchè V non può cambiare verso), quindi il movimento si arrstava nel fronte di discesa della tacca encoder.
+				Tutto questo è ASSOLUTAMENTE NON COMPATIBILE con la ricerca zero encoder FDC in cui prima cerco lo zero, decelero dando per scontato di aver superato lo
+				zero, quindi lo ricerco piano nella direzione opposta! Questo algoritmo qui è disastro poichè se la ricerca viene fatto sufficientemente lenta il movimento
+				si arresta nei 22 gradi dello zero e da li non si muove più (posizione imprecisa). Se invece non fa in tempo a fermarsi all'interno andrà a fare un'intero
+				giro...
+
+16-09-2019	*	Corretto richiamo funzioni carica anelli da Jog
+
+12-09-2019 	*	Aggiunto reset sw_request su errore go home, altrimenti va in loop tra emergenza e go home
+
+28-08-2019	* 	Corretto baco versione 26-08-2019,la macchina segnala errore esecuzione iso su riga vuota
+
+26-08-2019	* 	Mi accorgo che su M264 manca completamente la gestione del comando "ControlloContattoCalibro"!!! Per cui la tastatura M264 si ferma al primo G1Z !!!
+				In luxottica è sempre stato usato il comando M254 che effettua avvucinamento in rapido a quota rapido da parametri calibro ==> non veniva mai
+				impostato un valore di H sensato. A seguito di un aggiornamento di PigrecoGold i file usano M264 ==> non trovando un valore di H corretto
+				il calibro va in collisione durante l'avvicinamento!
+				Ho inserito un controllo sullo switch di exec iso in modo che la macchina vada in errore se il comando non è gestito!
+
+20-08-2019	*	Aggiunta opzione per trascinalastra asse A
+				Copiata gestione satinatrice da C14
+				Corretto invio posizione asse ed encoder
+				Corretta aggiornamento numero giri encoder per assi di rotazione, moltiplicato per MOLTIPLICATORE_CONTEGGIO_ENCODER
+				il contatore impulsi_giro_encoder
+				
+
+31-07-2019	*	Aggiunta la valutazione delle ripetizioni nel richiamo G54x
+
+16-07-2019	*	Aggiunto invio dati tastatura calibro G124/G125 anche con flag_debug settato
+
+27-06-2019	*	Aggiunta funzione sottoprogrammi #CMP <Var(XYZABCVWU)><value>: imposta condition_code alla differenza tra la posizione assoluta dell'asse indicato e la posizione specificata
+				Aggiunto comando M761 a M200 per modificare parametro upa (utensile da prelevare in attivazione accessori). Non viene modificato direttamente
+				upa, ma upa_iso, una variabile che ha validità solamente nell'ambito dell'elaborazione ed esecuzione ISO
+
+18-04-2019		Compilazione
+
+16-04-2019		Impostato bypass barriere per emulazione connettore YUMI su quadro F5
+
+15-04-2019		Importato da FDC controllo IO reference su e da sw_register
+				Importata gestione MORSE AUTOMATICHE stile FDC
+
+09-04-2019		Implementazione parametri personalizzati e nuove funzionalità di test in sottoprogrammi:
+				#TST Px effettua il test del parametro Par[Px] e imposta condition_code al suo valore
+				Il risultato puù essere testato come #IF EQ, #IF NE, ecc
+
+21-03-2019      Compilazione
+
+20-03-2019		Implementato G122 ricerca cilindro con tastatore elettrico
+				Riportata struttura TST per TUTTE LE TIPOLOGIE DI TASTATURE!!!! DA TESTARE!!!
+
+15-03-2019		Testato allineamento M121 su due fori da tastatura elettrica G121
+
+06-03-2019		Implementato G121 ricerca foro con tastatore elettrico, M121 effettuare allineamento sa due posizione salvate in TST
+				DA TESTARE + valutare conversione dati salvati in MAP per tastature in dati TST allo scopo di avere più informazioni
+				disponibili!
+
+19-02-2019		Corretto comando M123, nel richiamo della posizione XY non valutava l'offset E_xpo e E_ypo eventualmente settato
+				Aggiunto il sottocomando M123.1 per caricare la posizione XYZ in maniera relativa (valori sommati e non sostituiti)
+				Aggiunti parametri opzionali IJK per rimappare la posizione delle coordinate
+
+05-02-2019		Chiamato ArrestoGruppoMandrino anche da gestione M5: se veniva arrestata lama o diamantatrice con M5
+				poi andava in allarme encoder
+
+17-01-2019		Aggiunta gestione M265_Cage_jump che mancava, probabilmente da imcompleta implementazione di M264. DA TESTARE!
+
+16-01-2019		Aggiunta gestione in RUN del Fault privo di request: capida ad esempio nel caso di PosAssi che generano un fuori limite
+				all'interno di sottoprogrammi! Non generando una request=rq_emergenza la macchina continuava a ciclare!!!
+				Aggiunto controllo per asse fuori limite su GetAbs sottoprogrammi!
+
+10-01-2019		Aggiunto comando G125 come da F16: movimento G1 con ricerca contatto calibro lineare e memorizzazione del dato acquisito su MAP.
+				Memorizza posizione XY assoluta e comprensiva dell'offet calibro, Z relativa al piano 0 come G124. La G125 serve perchè se
+				deve calcolare piano inclinato dai punti di tastatura ha bisogno delle coordinate XY assolute!
+
+08-01-2019		Aggiunto parametri R ed F a M770 movimento a posizione matrice su sottoprogramma M200: se specificato R effettua autoreset dell'indice 
+				matrice	a 0 raggiunta la fine della matrice, genera Fault_s o Fault se F è specificato. L'elaborazione file non viene fermata se
+				R è specificato
+				Aggiunto parametro facoltativo H al comando M123 [XYZH] P di richiamo tastatura
+				Aggiunto comando ISO M120 P  che invalida punto di tastatura indicizzato con P
+				Aggiunto parametro S a comando M1000 W * che ferma l'elaborazione file ISO fino a escuzione completata del comando.
+				Utilizzabile per sincronizzare elaborazione ISO con ricezione di dati da Commander
+				Aggiunto comando ISO \smp che permette di settare un punto della matrice MAP: \smp=indice,flag,X,Y,Z
+				Aggiunto comando ISO \gmp che ritorna un punto della matrice MAP: \gmp=indice
+
+
+03-12-2018	Aggiunti da FDC comandi  M95.1 e M95.2 sincronismo automatico asse, da testare
+
+21-09-2018	Individuato che ripristinando la chiamata a Polling da stato RUN la cosa si risolve... sembrerebbe legato
+			ad un impiantamento globale di comunicazione, ecc. CMQ sembra riproducibile commentando l'istruzione!
+			L'impiantamento sembra riguardare l'ingresso in ciclo mentre carica il file e riguarda anche la comunicazione
+			con il telecomando che va a singhiozzo
+
+19-09-2018		Versione che mostra problemi con YUMI!!! Errori assurdi di asse fuori limite, impiantamento nei movimenti e responsività dell'interfaccia
+
+28-05-2018		Spostato Jog_start e Jog_end ==> JogStart, JogEnd da assebly a C
+
+25-05-2018		Effettuata correzione a allinea lastra rimuovendo chiamata a Jog_start/Jog_end e riordinando inizializzazione registri per
+				problema Topazio (macchina che si impianta durante ricerca foro allinea lastra)
+
+24-05-2018		Aggiunta verifica presenza assi su homing
+
+15-05-2018		Aggiunta possibilità di passare all'M200 dei valori XYZ... specificati nella stessa riga del comando
+				M200. I valori possono poi essere testati da #IF/#ELSEIF/... M2 per presenza e uguaglianza.
+				Es: M200 X5 ==> #IF M2 X5	==> TRUE
+					M200 X 	==>	#IF M2 X	==> TRUE
+
+14-05-2018		Corretto baco a bit stato inattivo: all'ingresso dello stato caricamento CN settava stato inattivo
+				senza resettarlo al passaggio a stato RUN
+
+10-05-2081		Disabilitato deposito cono per upa<0. Nel caso si richiama prima T0 M6, poi con upa=0 si 
+				effettua il cambio accessorio richiesto
+
+07-05-2018	Import nuove funzionalità da FDC:
+			Aggiunta codifica stato di home (inattivo + assi a 0)
+			Aggiunto reference richiesta HW di home (reset): viene convertito in richiesta sw_reuest di home
+			Aggiunto #IF su test flag di emergenza verificatisi durante l'esecuzione del sottoprogramma
+			Aggiunto comando per settare fault, fault_s e messaggio permanente da USB
+			
+02-05-2018	Aggiunto parametro upa (utensile prelievo per accessorio) per indicare l'utensile da prelevare prima dell'attivazione
+			degli accessori come diamatatrice, satinatrice
+				
+20-04-2018	Aggiunto cmd reset display da pressione M+UP KEY per 1 secondo: funzione Reset_lcd();
+			Aggiunto un flag attivabile solo da debug per effettuare analisi curve con vecchio
+			algoritmo C14
+
+19-04-2018	Aggiunto controllo su overflow buffer righe LCD
+
+29-03-2018 	Aggiunto delay opzionale tra soffio pulizia cono e sgancio nel cambio utensile
+
+27-03-2018	Nel filtro GB le anomalie riscontrare erano dovute alla saturazione dell'interrupt timer
+			20us. Mascherando le funzioni non attive (es. comunicazione modbus) sono riuscito a rientrare nei tempi limite
+			Trovato baco nella lettura encoder, veniva sommato un registro non inizializzato alla posizione encoder
+			corrente generando errori encoder a random!
+			Mantengo comunque il filtro disabilitato!
+
+23-03-2018	Rimosso filtro vibrazioni: funziona male poichè causa SATURAZIONE interrupt, ma ho risolto il problema
+			del crash FW. Il danno era causato dalla modifica del MRB e MRF registri di moltiplicazione senza salvarne
+			e ripristinarne il valore!
+
+22-03-2018  Rimozione gestione Filtro vibrazioni: gravi malfuzionamenti su movimento assi!
+			Ipotizzo modifica indesiderata di registri. Per esigenze di tempo commento la gestione
+			del filtro!
+
+14-03-2018	Corretta valutazione limiti asse con l'aggiunta di una tolleranza nella valutazione. Capitava infatti
+			che valutasse fuori limite -0
+			Correrro ArrestoGruppoMandrino, valutava flag configurazione diamantatrice invece che flag gruppo mandrino
+
+28-02-2018	Corretto baco su comunicazione modbus
+
+26-02-2018	Aggiunto timeout avvitatura si G11, aggiunta possibilità di riconoscere la condizione di uscita della PosAssi
+			tramite parametro exit_value
+
+23-02-2018	Modificata gestione comunicazione modbus da Polling: introduzione di una gestione asincrona della 
+			comunicazione per non compromettere le tempistiche di gestione del ciclo main
+			Corretta anche la compilazione del pacchetto di trasmissione modbus effettuando troncatura a 8bit
+			dei byte trasmessi, altrimenti in caso di dato trasmesso errato calcolava un checksum sbagliato
+			innescando errori di trasmissione a catena!
+
+22-02-2018  Compilazione Sedico	
+
+20-02-2018	Segnalazione di arresto anomalo durante tastatura con calibro lineare in presenza di cage_delay:
+			l'arresto avviene dopo la discesa sul primo punto G1Z. Ho trovato che con M254 i G1Z sono convertiti
+			in M255_Cage_Clic, che viene eseguito simulando un fine movimento G1 (annulla vettore, salva posizioni
+			e lettura cage), tuttavia non veniva salvato il timer su auxint, lasciato a 0.
+			Auxint a 0 fa si che in confronto con time_counter: (auxint+cage_delay)<time_counter sia sempre vero
+			tranne in overflow del time_counter, quando diventa <0. In questa condizione (dopo alcune ore di lavoro
+			della macchina) smette di acquisire i M255_Cage_Clic. NB, nella gestione di M255_Cage_Clic deve anche
+			inizializzare se necessario la fifo cage_fifo_out/in!
+	
+05-02-2018 	Correzioni alla gestione controllo integrità utensili e preset magazzino
+	
+02-02-2018	Corretto controllo utensile default con tool 0 (solo utensile corrente)
+	
+01-02-2018	Gestita pausa  su gestioni attesa M1000, getstione selezione dell'utensile da presettare/controllare
+			da sw_request
+	
+30-01-2018	Aggiunto parametro D a M1000 RWIJTABP delayed branch, es con D1 esegue l'istruzione che segue prima di 
+			effettuare il salto di procedura
+	
+24-01-2018	Aggiunta funzione M1000 RWIJTABP
+	
+22-01-2018	Completata gestione avvitatura con comando G11 = movimento G1 con arresto e ritorno alla posizione
+			di inizio movimento al raggiungimento della coppia.
+			Importata gestione bit mutex su sw_register da F16
+			
+18-01-2018	Compilazione
+	
+16-01-2018	Completamento comando G11 movimento in avvitatura: esegue il movimento indicato interrompendolo
+			all'eventuale raggiungimento della coppia avvitatore. Ritorna al termine sul punto iniziale del
+			movimento
+	
+15-01-2018	Compilazione
+	
+11-01-2018	Correzione azzeramento calibro lineare. Non veniva azzerato il contatore non convertito a mm
+	
+08-01-2018 	Correzione ritardo azzeramento calibro come su FDC
+		
+05-01-2018	Ripristinata gestione rimossa per errore dell'M3000
+	
+03-01-2018	Aggiunta richiesta valore flag_fifo_iso per segnalare in commander la presenza di un file CNC
+
+02-01-2018	Avvio procedura ISO da sw_request
+	
+22-12-2017	Correzione a gestione fifo ISO dopo segnalazione Topazio
+			Spostate alcune variabili su seg_dmda1 se ne effettua accesso l'interrupt per cercare di 
+			risovere problemi di "grattamento" degli assi... pensare a come gestire variabili sul segmento parametri
+	
+21-12-2017	Corretta visualizzazione asse in allame encoder
+			Procedure ISO, richiamo procedure da sottoprogramma
+	
+18-12-2017	Correzione a preset calibro
+			Correzione azzeramento E_xpo, E_ypo su M270
+			Correzione bachi uso calibro
+			
+14-12-2017	Correzione ad visualizzazione messaggio permanente: non annulla data_entry in modo da passare
+			eventuali comandi a chi di dovere
+	
+06-12-2017	Aggiunta tolleranza alla verifica limiti asse, per qualche ragione -0.000 causava fuori limite in z...
+			Correzione a quadro pos per asse >=B
+			
+05-12-2017	Impostata lettura residenti anche in caso di errore lettura parametri!
+			Modificata gestione uscita allarme azionamenti aggiungendo un flag allarmi non mascherato dal selettore modale
+			Corretta visualizzazione messagio di testo permanente da M200
+						
+30-11-2017	Gestione avvitatore come utensile custom, aggiunti 5 utensili custom ciascuno dotato di 
+			nome, offset, preset, reference di Up, reference di Dw, sottoprogramma ON, sottoprogramma Off
+			[e solo impostato sottoprogramma di preset]
+			(sera) Spostata lettura parametri residenti fuori dal blocco lettura parametri Ok, altrimenti
+			non li caricava in caso di errore lettura parametri causando confusione!
+	
+27-11-2017	Solo compilazione
+	
+24-11-2017	Implementazione registri software sw_register, 4 registri utilizzabili per input-output
+			e sincronizzazione da interfaccia software
+			Correzione a gruppo diamantatrice A/B: non veniva gestito correttamente il gruppo mandrino,
+			l'avvio e l'arresto
+			Implementazione modifica registri sw_register da ISO e sottoprogrammi
+	
+21-11-2017	Importazioni da FDC:
+			-Correzione a gestione M200 (non era allocato lo spazio x 10 sottoprogrammi)
+			-Merge gestione M200
+			-Aggiunti comandi comuni a sottoprogrammi per lettura/scrittura/sincronizzazione su sw_status
+			-Aggiunto comando per sottoprogramma M200 per mascherare condizione generica del flag allarmi
+			 come estensione del comando M207/208 in presenza di parametro D
+	
+20-11-2017	Rimossa scrittura ad ogni polling della velocità a 0 per il mandrino (in condizione di settings)
+			che causava impiantamento della scheda
+			Importazioni da FDC:
+			-Numero minimo vettori in sequenza per partenza e relativi messaggi usb di gestione
+			-Separazione parametri probe da parametri calibro lineare
+			-Nuova gestione M6
+			
+	
+17-11-2017	Importazioni da FDC:
+			-Gestione ritardo calibro lineare
+			-Gestione YuMi
+			-Gestione richieste SW
+			
+	
+27-10-2017	Introdotto in M200 M701 la possibilità di posizionarsi in posizione relativa
+			a G54
+	
+24-10-2017	Corretta forzatura ricalcolo preset dopo utilizzo tastatore M271/M270
+	
+09-10-2017	Corretta gestione chiamata a sottoprogrammi M200 da altri sottoprogrammi, aggiunta definizione
+			sottoprogrammi M200->M200.9	corrispondenti a M200 => M209
+
+06-10-2017	Installazione SEDICO e correzione alcuni bachi
+	
+04-10-2017	Implementazione tastatore IR Exagon, routine assembly per lettura reference
+			Lettura contatto exagon da reference
+			Correzione di alcuni bachi
+	
+03-10-2017	Correzione segmento di memoria di alcune variabili inserite in pm_sdram, che causava modifica di istruzioni programma!!
+	
+29-09-2017	Aggiunto salvataggio in flash del preset calcolato durante il preset calibro da jog
+			Correzione a controllo integrità utensile: il valore del preset non deve essere modificato dal controllo
+			integrità, quindi neanche salvato in flash.
+			Modificata la procedura di preset utensile in modo che il risultato venga salvato in flash in tutti i casi
+			Correzione home su zero encoder per assi di rotazione (problema dell'azzeramento Cpos al superamento soglia giro e
+			conseguente erroneo confronto con EZpos) ==> effettuato azzeramento posizione asse prima della ricerca zero encoder
+			Attuata stessa correzione anche nell'homing solo su zero encoder
+			Ridotta la velocità massima di ricerca zero encoder in funzione di una durata impulso zero encoder almeno 3*interrupt
+			Messaggio di richiesta conferma home, arresto inerziale con selettore in settings
+			Corretta uscita da pausa da M00 con START
+			Corretta variazione del movimento minimo senza attesa del tempo segnalazione messaggio
+			
+05-09-2017	Compilazione
+	
+04-09-2017	Importate modifiche a interpolazione circolare da F16, aumentato di conseguenza il numero massimo
+			di vettori in memoria.	
+			Importata gestione timeout sottoprogrammi a prova di overflow
+			Aggiunta gestione comune sottoprogrammi per set/reset reference output e attesa condizione reference
+			Aggiunti reference generici di input/output per M200
+			Aggiunta struttura matrice per posizioni progressive in M200, indice posizione corrente azzerata se ripetizioni azzerate
+			Inserito salvataggio registri su funzioni assembly
+			Ridistribuita memoria RAM per far spazio all'area programma
+			Aggiunto a tutti i sottoprogrammi il comando M601 allarme generico
+
+24-08-2017	Aggiunta visualizzazione riga sottoprogramma, corretto azzeramento su encoder in cambio dia
+	
+04-08-2017	Correzione preset multimandrino
+	
+02-08-2017	Correzione a on/off mutimandrino
+
+30-06-2017	Versione su TRSM
+
+29-06-2017	Test su TRSM
+	
+11-05-2017	Prima release: completata gestione sottoprogrammi essenziali e reference

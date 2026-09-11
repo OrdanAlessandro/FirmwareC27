@@ -1,0 +1,40 @@
+Legend:
+New       	= Newly introduced feature
+Improvement = Enhancement or performance optimization
+Bugfix    	= Correction of a malfunction or unexpected behavior
+Change    	= Modification of existing functionality
+Deprecated 	= Feature still present but scheduled for removal in future versions
+Package		= Packaging of a setup program that includes previous changes
+
+
+2026-09-04
+[Bugfix]
+	Fixed various commands where sign inversion on the ABCVW axes was causing incorrect parameter values.
+	
+2026-08-03
+[New]
+	Created EWR firmware branch for Eyewear machines
+
+2026-03-05
+[Bugfix]
+	Fixed analysis of movement in M200 subprograms during vector preparation
+
+2026-03-03
+[Bugfix]
+	Fixed reduced speed in Jog mode
+
+2026-02-12
+[Package]
+	Added this release notes to installation package
+
+2025-12-01
+[Bugfix]
+	Fixed TRS spindle lifting logic. Sometimes during blade activation when already active
+	it was first lifted and then lowered again.
+
+[Bugfix]
+	In rare cases, a rapid G0 move could be executed at the feedrate of the previous cutting sequence.
+
+2025-11-19
+[New]
+	Added new remapping function for W->V, U->W axes

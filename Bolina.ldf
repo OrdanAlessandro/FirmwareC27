@@ -1,0 +1,124 @@
+/***************************************************************************
+** $Id: Bolina.ldf 
+****************************************************************************
+** Copyright (c) 2005 Faro S.r.l.    All Rights Reserved
+****************************************************************************
+**                                                
+** Bolina.LDF
+** ---------
+**     Sets up the memory map for the kernel.
+**
+****************************************************************************/
+ARCHITECTURE(ADSP-21065L)
+//
+// ADSP-21065 Memory Map:
+//   ------------------------------------------------
+//   Internal memory  0x0000 0000 to 0x0000 cfff
+//   ------------------------------------------------
+//                    0x0000 0000 to 0x0000 00ff  IOP Regs
+//                    0x0000 0100 to 0x0000 7fff  (ADI reserved)
+//           Block 0  0x0000 8000 to 0x0000 9FFF  Normal Word (32/48) Addr
+//			 -------------------
+//					  0x0000 A000 to 0x0000 BFFF  Reserved - Unusable
+//			 -------------------
+//           Block 1  0x0000 c000 to 0x0000 dfff  (user space)
+//   ------------------------------------------------
+// available external memory (SDRAM)  0x0002 0000 to 0x00ff ffff
+//   ------------------------------------------------
+//
+
+
+SEARCH_DIR( $ADI_DSP\21k\lib )
+
+// The lib060.dlb must come before libc.dlb because libc.dlb has some 21020
+// specific code and data
+$LIBRARIES = lib060.dlb,libc.dlb, libio32.dlb, libdsp.dlb, libio.dlb, libio32.dlb, libio64.dlb;
+
+
+// Libraries from the command line are included in COMMAND_LINE_OBJECTS.
+$OBJECTS = $COMMAND_LINE_OBJECTS;
+
+
+MEMORY
+{
+// Memoria interna DSP
+	// Block0: 9 colonne di 2K word da 16bit ==> per dividere la memoria in parole da 48bit servono blocchi da
+	// 3 colonne (16*3 = 48bit) ==> disponibili 9/3=3 blocchi di tre colonne ciascuno da 2K l'uno ==> 6K word 48bit
+	// ==> [8000;97ff]
+    seg_rth  { TYPE(PM RAM) START(0x00008000) END(0x000080ff) WIDTH(48)   } //segmento riservato tabella interrupt.
+	seg_init { TYPE(PM RAM) START(0x00008100) END(0x000081ff) WIDTH(48)   } //segmento riservato per codice di inizializzazione. 
+	seg_pmco { TYPE(PM RAM) START(0x00008200) END(0x000097ff) WIDTH(48)   } //segmento codice programma. (5631 word 48 bit)
+
+	// Block1: 8 colonne di 2K word da 16bit. Per sprecare meno si suggerisce di mettere la memoria istruzioni a indirizzi bassi
+	seg_pmco1{ TYPE(PM RAM) START(0x0000c000) END(0x0000c7ff) WIDTH(48)   } //segmento codice programma. (2047 word 48 bit)
+	seg_pmda { TYPE(PM RAM) START(0x0000d000) END(0x0000d064) WIDTH(32)   } //area dati in sdram.        (64 word 32 bit)
+	seg_dmda { TYPE(DM RAM) START(0x0000d065) END(0x0000dc16) WIDTH(32)   } //segmenti dati.			   (3994 word 32 bit)
+	seg_stack{ TYPE(DM RAM) START(0x0000dc17) END(0x0000dfff) WIDTH(32)   } //segmento area di stack per C (2047 word 32 bit).
+
+//-----------------------------------------------------------------------------------------------------
+// Memoria esterna Sdram: due banchi da 128Mbit (8M x 16bit) che compongono 8M parole da 32bit ==> 0x800000 parole
+// ==> indirizzi da 0x00020000 a 0x00820000: Per sprecare meno si suggerisce di mettere la memoria istruzioni a indirizzi bassi
+// NB i segmenti istruzioni occupano 48bit ==> allineati a 64bit occupano il doppio rispetto a segmenti dati!
+	//Segmenti programma: dimensione massima 0xffff
+	pm_sdram { TYPE(PM RAM) START(0x00020000) END(0x0002ffff) WIDTH(32)   }	 //segmento programma in sdram.	
+	pm_sdram2{ TYPE(PM RAM) START(0x00040000) END(0x0004ffff) WIDTH(32)   }	 //segmento programma in sdram.
+	pm_sdram3{ TYPE(PM RAM) START(0x00060000) END(0x0006037f) WIDTH(32)   }	 //segmento programma in sdram.
+	//Segmenti dati
+	seg_heap { TYPE(DM RAM) START(0x00060700) END(0x00060d40) WIDTH(32)   } //area di Heap per il C.
+	dm_sdram { TYPE(DM RAM) START(0x00060d41) END(0x0006a980) WIDTH(32)   } //area dati in sdram.
+	seg_par  { TYPE(DM RAM) START(0x0006a981) END(0x0006b151) WIDTH(32)   } //area variabili parametri (2K)  
+	seg_msg	 { TYPE(DM RAM) START(0x0006b152) END(0x00074e20) WIDTH(32)   } //area messaggi per C. (20K).
+	usb_rd   { TYPE(DM RAM) START(0x00074e21) END(0x0008d4c1) WIDTH(32)   } //area dati fifo read USB <- DSP. 100K
+	usb_wr   { TYPE(DM RAM) START(0x0008d4c2) END(0x000a8272) WIDTH(32)   } //area dati fifo write USB -> DSP. 110K
+	seg_iso  { TYPE(DM RAM) START(0x000a8273) END(0x00478b73) WIDTH(32)   } //area dati fifo ISO.	4M Word
+	seg_vect { TYPE(DM RAM) START(0x00478b74) END(0x00820000) WIDTH(32)   } //area vettori. 3830924 word 32bit	
+}
+
+PROCESSOR p0
+{
+    LINK_AGAINST( $COMMAND_LINE_LINK_AGAINST)
+    OUTPUT( $COMMAND_LINE_OUTPUT_FILE )
+
+    SECTIONS
+    {
+        dxe_rth { INPUT_SECTIONS( $OBJECTS(seg_rth)  $LIBRARIES(seg_rth)   ) } > seg_rth
+		dxe_init { INPUT_SECTIONS( $OBJECTS(seg_init) $LIBRARIES(seg_init) ) } > seg_init	
+		dxe_pmco { INPUT_SECTIONS( $OBJECTS(seg_pmco) $LIBRARIES(seg_pmco) ) } > seg_pmco
+		dxe_pmco1 { INPUT_SECTIONS( $OBJECTS(seg_pmco1) $LIBRARIES(seg_pmco1) ) } > seg_pmco1
+        dxe_pmda { INPUT_SECTIONS( $OBJECTS(seg_pmda) $LIBRARIES(seg_pmda) ) } > seg_pmda
+	
+	   	//data segments the source files, any libraries, and the C-runtime header go here
+		dxe_dmda { INPUT_SECTIONS( $OBJECTS(seg_dmda1)) } > seg_dmda 
+		dxe_dmda_c { INPUT_SECTIONS( $OBJECTS(seg_dmda)) } > seg_dmda 
+		dxe_dmda_c_sdram { INPUT_SECTIONS( $OBJECTS(seg_dmda)) } > dm_sdram
+		
+	    // anything in the "extern" segment of getout.doj is mapped to external memory
+		dxe_pmsdram { INPUT_SECTIONS( $OBJECTS(pm_sdram) $LIBRARIES(pm_sdram) $LIBRARIES(seg_pmco)) } > pm_sdram      
+		dxe_pmsdram2 { INPUT_SECTIONS( $OBJECTS(pm_sdram) $LIBRARIES(pm_sdram) $LIBRARIES(seg_pmco)) } > pm_sdram2    
+		dxe_pmsdram3 { INPUT_SECTIONS( $OBJECTS(pm_sdram2) $LIBRARIES(pm_sdram2) $LIBRARIES(seg_pmco)) } > pm_sdram3   
+		
+		dxe_dmsdram { INPUT_SECTIONS( $OBJECTS(dm_sdram) $LIBRARIES(dm_sdram) $LIBRARIES(seg_dmda)) } > dm_sdram
+
+		dxe_par { INPUT_SECTIONS( $OBJECTS(seg_par) $LIBRARIES(seg_par)) } > seg_par
+
+		dxe_msg { INPUT_SECTIONS( $OBJECTS(seg_msg) $LIBRARIES(seg_msg)) } > seg_msg
+
+		dxe_usb_rd NO_INIT { INPUT_SECTIONS( $OBJECTS(usb_rd) $LIBRARIES(usb_rd)) } > usb_rd
+
+		dxe_usb_wr NO_INIT { INPUT_SECTIONS( $OBJECTS(usb_wr) $LIBRARIES(usb_wr)) } > usb_wr
+
+		dxe_iso NO_INIT { INPUT_SECTIONS( $OBJECTS(seg_iso) $LIBRARIES(seg_iso)) } > seg_iso
+
+		dxe_vect NO_INIT { INPUT_SECTIONS( $OBJECTS(seg_vect) $LIBRARIES(seg_vect)) } > seg_vect 
+
+		seg_stack {	ldf_stack_space = .;
+					ldf_stack_length = MEMORY_SIZEOF(seg_stack);
+				  } > seg_stack
+
+		seg_heap {	ldf_heap_space = .;
+				ldf_heap_length = MEMORY_SIZEOF(seg_heap);
+				ldf_heap_end = ldf_heap_space + ldf_heap_length - 1;       
+			  } > seg_heap     
+    }
+}
+

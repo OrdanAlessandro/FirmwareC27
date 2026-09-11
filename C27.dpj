@@ -1,0 +1,1760 @@
+<?xml version="1.0" encoding='ISO-8859-1'?>
+<visualdsp-project schema="17" name="C27" file="C27.dpj" version="1">
+	<!-- Project build target -->
+	<target>
+		<processor revision="Automatic">ADSP-21065L</processor>
+		<extension>.ldr</extension>
+		<type>Loader file</type>
+	</target>
+	<!-- Configurations -->
+	<configurations active="Version">
+		<configuration name="Debug">
+			<intermediate-dir>.\Debug</intermediate-dir>
+			<output-dir>.\Debug</output-dir>
+			<changed-property-page-flags>0</changed-property-page-flags>
+			<tools>
+				<tool type="Compiler">
+					<option><![CDATA[|-Version>5.0|-O>0|-O1>0|-Ov>100|-ipa>0|-g>1|-no-annotate>0|-save-temps -path-output>0|-ED>0|-no-auto-attrs>0|-no-builtin>0|-no-extra-keywords>0|-enum-is-int>0|-no-fp-associative>0|-structs-do-not-overlap>1|-implicit-pointers>0|-eh >0|-rtti>1|-check-init-order>0|-ignore-std>1|-const-read-write>0|-const-strings>0|-no-multiline>1|-misra>0|-misra-strict>0|-misra-no-cross-module>0|-misra-no-runtime>0|-misra-testing>0|-misra-suppress-advisory>0|-I>.\Code\Include|-no-std-inc>0|-double-size-32>1|-double-size-any>0|-no-simd>0|-section switch=seg_pmda>0|-no-shift-to-add>0|-pguide>0|NOSWITCH>0|-flags-compiler --diag_warning,implicit_func_decl>0|-warn-protos>1|-flags-compiler --diag_warning,call_not_inlined>0|-Wremarks>0|-w>0]]></option>
+				</tool>
+				<tool type="Assembler">
+					<option><![CDATA[|-Version>4.5|-v>0|-g>1|-l>0|-save-temps>0|-sp>0|-i>.\Code\Include;.\Code\Utility]]></option>
+				</tool>
+				<tool type="Linker">
+					<option><![CDATA[|-Version>5.0|-flags-link -t>0|-flags-link -S>0|-flags-link -s>0|-mem>0|-flags-link -warnonce>0|-map>1|-flags-link -xref>0|-flags-link -save-temps>0|-flags-link -ip>0|-flags-link -e>0|-flags-link -ev>0|-flags-link -MD__ADI_LIBEH__>0|-add-debug-libpaths>1]]></option>
+				</tool>
+				<tool type="Splitter">
+					<option><![CDATA[|-Version>5.0|-pm>1|-dm>0|-64>0|s>0|-ram>1|-norom>0|-f h>1|-r> 8 8 8 8 8 8|-u>0]]></option>
+				</tool>
+				<tool type="Loader">
+					<option><![CDATA[|-Version>4.5|-bPROM>1|-fHEX>1|-p>0x0|-t>32765|-v>0|-NoKernel>0|-id0exe=>0: |-id1exe=>1: |-id2exe=>2: |-id3exe=>3: |-id4exe=>4: |-id5exe=>5: |-id6exe=>6: |-id7exe=>7: |-l>"C:\Programmi\Analog Devices\21k\ldr\065L_PROM.DXE"|UserKernel>1]]></option>
+				</tool>
+				<tool type="Archiver">
+					<option><![CDATA[]]></option>
+				</tool>
+				<tool type="VdkGen">
+					<option><![CDATA[]]></option>
+				</tool>
+			</tools>
+		</configuration>
+		<configuration name="Release">
+			<intermediate-dir>.\Release</intermediate-dir>
+			<output-dir>.\Release</output-dir>
+			<changed-property-page-flags>0</changed-property-page-flags>
+			<tools>
+				<tool type="Compiler">
+					<option><![CDATA[|-Version>5.0|-O>0|-O1>0|-Ov>100|-ipa>0|-g>1|-no-annotate>0|-save-temps -path-output>0|-ED>0|-no-auto-attrs>0|-no-builtin>0|-no-extra-keywords>0|-enum-is-int>0|-no-fp-associative>0|-structs-do-not-overlap>1|-implicit-pointers>0|-eh >0|-rtti>1|-check-init-order>0|-ignore-std>1|-const-read-write>0|-const-strings>0|-no-multiline>1|-misra>0|-misra-strict>0|-misra-no-cross-module>0|-misra-no-runtime>1|-misra-testing>1|-misra-suppress-advisory>0|-I>.\Code\Include|-no-std-inc>0|-double-size-32>1|-double-size-any>0|-no-simd>0|-section switch=seg_pmda>0|-no-shift-to-add>0|-pguide>0|NOSWITCH>0|-flags-compiler --diag_warning,implicit_func_decl>0|-warn-protos>1|-flags-compiler --diag_warning,call_not_inlined>0|-Wremarks>0|-w>0]]></option>
+				</tool>
+				<tool type="Assembler">
+					<option><![CDATA[|-Version>4.5|-v>0|-g>1|-l>0|-save-temps>0|-sp>0|-i>.\Code\Include]]></option>
+				</tool>
+				<tool type="Linker">
+					<option><![CDATA[|-Version>5.0|-flags-link -t>0|-flags-link -S>0|-flags-link -s>0|-mem>0|-flags-link -warnonce>0|-map>1|-flags-link -xref>0|-flags-link -save-temps>0|-flags-link -ip>0|-flags-link -e>0|-flags-link -ev>1|-flags-link -MD__ADI_LIBEH__>0|-add-debug-libpaths>0]]></option>
+				</tool>
+				<tool type="Splitter">
+					<option><![CDATA[|-Version>5.0|-pm>1|-dm>0|-64>0|s>0|-ram>1|-norom>0|-f h>1|-r> 8 8 8 8 8 8|-u>0|-o>C17]]></option>
+				</tool>
+				<tool type="Loader">
+					<option><![CDATA[|-Version>4.5|-bPROM>1|-fHEX>1|-p>0x0|-t>32765|-v>0|-NoKernel>0|-id0exe=>0: |-id1exe=>1: |-id2exe=>2: |-id3exe=>3: |-id4exe=>4: |-id5exe=>5: |-id6exe=>6: |-id7exe=>7: |-l>"C:\Program Files (x86)\Analog Devices\VisualDSP 5.1.2\21k\ldr\065L_PROM.dxe"|UserKernel>1|-o>.\Release\C17.SCNC.ldr]]></option>
+				</tool>
+				<tool type="Archiver">
+					<option><![CDATA[]]></option>
+				</tool>
+				<tool type="VdkGen">
+					<option><![CDATA[]]></option>
+				</tool>
+			</tools>
+		</configuration>
+		<configuration name="Version">
+			<intermediate-dir>.\Version</intermediate-dir>
+			<output-dir>.\Version</output-dir>
+			<changed-property-page-flags>0</changed-property-page-flags>
+			<tools>
+				<tool type="Compiler">
+					<option><![CDATA[|-Version>5.0|-O>0|-O1>0|-Ov>100|-ipa>0|-g>1|-no-annotate>0|-save-temps -path-output>0|-ED>0|-no-auto-attrs>0|-no-builtin>0|-no-extra-keywords>0|-enum-is-int>0|-no-fp-associative>0|-structs-do-not-overlap>1|-implicit-pointers>0|-eh >0|-rtti>1|-check-init-order>0|-ignore-std>1|-const-read-write>0|-const-strings>0|-no-multiline>1|-misra>0|-misra-strict>0|-misra-no-cross-module>0|-misra-no-runtime>1|-misra-testing>1|-misra-suppress-advisory>0|-I>.\Code\Include|-no-std-inc>0|-double-size-32>1|-double-size-any>0|-no-simd>0|-section switch=seg_pmda>0|-no-shift-to-add>0|-pguide>0|NOSWITCH>0|-flags-compiler --diag_warning,implicit_func_decl>0|-warn-protos>1|-flags-compiler --diag_warning,call_not_inlined>0|-Wremarks>0|-w>0]]></option>
+				</tool>
+				<tool type="Assembler">
+					<option><![CDATA[|-Version>4.5|-v>0|-g>1|-l>0|-save-temps>0|-sp>0|-i>.\Code\Include]]></option>
+				</tool>
+				<tool type="Linker">
+					<option><![CDATA[|-Version>5.0|-flags-link -t>0|-flags-link -S>0|-flags-link -s>0|-mem>0|-flags-link -warnonce>0|-map>1|-flags-link -xref>0|-flags-link -save-temps>0|-flags-link -ip>0|-flags-link -e>0|-flags-link -ev>1|-flags-link -MD__ADI_LIBEH__>0|-add-debug-libpaths>0]]></option>
+				</tool>
+				<tool type="Splitter">
+					<option><![CDATA[|-Version>5.0|-pm>1|-dm>0|-64>0|s>0|-ram>1|-norom>0|-f h>1|-r> 8 8 8 8 8 8|-u>0|-o>C17]]></option>
+				</tool>
+				<tool type="Loader">
+					<option><![CDATA[|-Version>4.5|-bPROM>1|-fHEX>1|-p>0x0|-t>32765|-v>0|-NoKernel>0|-id0exe=>0: |-id1exe=>1: |-id2exe=>2: |-id3exe=>3: |-id4exe=>4: |-id5exe=>5: |-id6exe=>6: |-id7exe=>7: |-l>"C:\Program Files (x86)\Analog Devices\VisualDSP 5.1.2\21k\ldr\065L_PROM.dxe"|UserKernel>1|-o>.\Version\C27.SCNC.ldr]]></option>
+				</tool>
+				<tool type="Archiver">
+					<option><![CDATA[]]></option>
+				</tool>
+				<tool type="VdkGen">
+					<option><![CDATA[]]></option>
+				</tool>
+			</tools>
+			<post-build-command><![CDATA[.\MakeVersion.bat
+]]></post-build-command>
+		</configuration>
+	</configurations>
+	<!-- Project folders -->
+	<folders>
+		<folder name="Asm files">
+			<files>
+				<file name=".\Code\Axes.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Bolina.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Data.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Encoder.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Extern.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Flash.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\GB_filtro.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Gohome.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Jog.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Kb.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Modbus.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Probe.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Run.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Usb.asm">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+			</files>
+		</folder>
+		<folder name="C files">
+			<files>
+				<file name=".\Code\Allarmi.c">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Main.c">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="no"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+				<file name=".\Code\Main_funct.c">
+					<file-configurations>
+						<file-configuration name="Debug">
+							<excluded-flag value="yes"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Debug</intermediate-dir>
+							<output-dir>.\Debug</output-dir>
+						</file-configuration>
+						<file-configuration name="Release">
+							<excluded-flag value="yes"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Release</intermediate-dir>
+							<output-dir>.\Release</output-dir>
+						</file-configuration>
+						<file-configuration name="Version">
+							<excluded-flag value="yes"/>
+							<build-with-flag value="project"/>
+							<intermediate-dir>.\Version</intermediate-dir>
+							<output-dir>.\Version</output-dir>
+						</file-configuration>
+					</file-configurations>
+				</file>
+			</files>
+			<folders>
+				<folder name="Accessori">
+					<files>
+						<file name=".\Code\Accessori\AC_accessori.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_cambio_anelli.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_cambio_ut.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_carica_lastra.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_custom_tool.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_diamantatrice.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_iF25.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Lama.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Lastra.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_pompa_vuoto.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Preset.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_probe.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Probe3D.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Satinatrice.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Accessori\AC_Spindle.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Comunicazione">
+					<files>
+						<file name=".\Code\Comunicazione\Modbus_C.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Comunicazione\msg_usb.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Comunicazione\Usb_C.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Hardware">
+					<files>
+						<file name=".\Code\Hardware\Flash_C.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Hardware\Motori.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Hardware\Routine_fsb.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Hardware\Routine_lcd.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Iso">
+					<files>
+						<file name=".\Code\Iso\Analisi_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Elab_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Exec_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Get_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Int_circolare_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Int_elicoidale_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Int_lineare_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Limiti.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\M200.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\PosAssi.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Iso\Rtn_iso.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="menu" ext=".C">
+					<files>
+						<file name=".\Code\Menu\menu_CU.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Menu\menu_JOG.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Menu\menu_PRESET.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Menu\Menuh.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Menu\msg_allarme.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Menu\msg_menu.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="yes"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Quadri">
+					<files>
+						<file name=".\Code\Quadri\Quadro_POS.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Quadri\Quadro_VEL.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Stati">
+					<files>
+						<file name=".\Code\Stati\Gohomeh.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Stati\Jogh.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Utility">
+					<files>
+						<file name=".\Code\Utility\Arc3.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\Circle3.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\Matrix.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\Quaternion.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\Reference.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\Subprogram.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\V3.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Utility\V9.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+				<folder name="Variabili">
+					<files>
+						<file name=".\Code\Variabili\Data_C.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+						<file name=".\Code\Variabili\Parms.c">
+							<file-configurations>
+								<file-configuration name="Debug">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Debug</intermediate-dir>
+									<output-dir>.\Debug</output-dir>
+								</file-configuration>
+								<file-configuration name="Release">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Release</intermediate-dir>
+									<output-dir>.\Release</output-dir>
+								</file-configuration>
+								<file-configuration name="Version">
+									<excluded-flag value="no"/>
+									<build-with-flag value="project"/>
+									<intermediate-dir>.\Version</intermediate-dir>
+									<output-dir>.\Version</output-dir>
+								</file-configuration>
+							</file-configurations>
+						</file>
+					</files>
+				</folder>
+			</folders>
+		</folder>
+		<folder name="Header Files" ext=".h,.hpp,.hxx">
+			<files>
+				<file name=".\Agenda.txt">
+				</file>
+				<file name=".\Code\Utility\Arc3.h">
+				</file>
+				<file name=".\Code\Include\Bolina.h">
+				</file>
+				<file name=".\Code\Utility\Circle3.h">
+				</file>
+				<file name=".\Code\Include\Def21065.h">
+				</file>
+				<file name=".\Code\Include\def21065l.h">
+				</file>
+				<file name=".\Code\Include\Define.h">
+				</file>
+				<file name=".\Code\Include\Extern.h">
+				</file>
+				<file name=".\Code\Include\Flash(H2).h">
+				</file>
+				<file name=".\Code\Utility\Matrix.h">
+				</file>
+				<file name=".\Code\Include\mth_glob.h">
+				</file>
+				<file name=".\Code\Utility\Plane.h">
+				</file>
+				<file name=".\Code\Include\Prototype.h">
+				</file>
+				<file name=".\Code\Include\Reference.h">
+				</file>
+				<file name=".\Code\Include\RxTx.h">
+				</file>
+				<file name=".\Code\Include\Sig_glob.h">
+				</file>
+				<file name=".\Code\Include\str_glob.h">
+				</file>
+				<file name=".\Code\Include\Structure.h">
+				</file>
+				<file name=".\Code\Include\Subprogram.h">
+				</file>
+				<file name=".\Code\Utility\V3.h">
+				</file>
+				<file name=".\Code\Utility\V9.h">
+				</file>
+			</files>
+		</folder>
+	</folders>
+	<!-- Files under root directly -->
+	<files>
+		<file name=".\Bolina.ldf">
+			<file-configurations>
+				<file-configuration name="Debug">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\Debug</intermediate-dir>
+					<output-dir>.\Debug</output-dir>
+				</file-configuration>
+				<file-configuration name="Release">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\Release</intermediate-dir>
+					<output-dir>.\Release</output-dir>
+				</file-configuration>
+				<file-configuration name="Version">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\Version</intermediate-dir>
+					<output-dir>.\Version</output-dir>
+				</file-configuration>
+			</file-configurations>
+		</file>
+		<file name=".\RELEASE_NOTES.txt">
+		</file>
+	</files>
+</visualdsp-project>
