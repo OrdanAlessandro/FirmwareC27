@@ -7,7 +7,7 @@
 //
 // ----------------------------------------------------------------
 
-#define DATA_LOADER			20261215
+#define DATA_LOADER			20261216
 
 //Definito in data 20250228 per ridurre la dimensione della flash!
 #define COMPACT_MEMORY

@@ -46,9 +46,9 @@
 
 // F -----------------------
 .var 	_flag_run_int,_flag_check_preset, 		// flag di vettore in esecuzione
-		_flag_extr, _flag_move, _flag_host, _flash_prg, _flash_write,  _flash_tmp, _flash_error;
+		_flag_move, _flag_host, _flash_prg, _flash_write,  _flash_tmp, _flash_error;
 .global _flag_run_int,_flag_check_preset,
-		 _flag_extr, _flag_move, _flag_host, _flash_prg, _flash_write,_flash_tmp, _flash_error;
+		 _flag_move, _flag_host, _flash_prg, _flash_write,_flash_tmp, _flash_error;
 
 // I -----------------------
 .var 	_icf,				// indice corrente fresa

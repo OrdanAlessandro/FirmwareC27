@@ -697,7 +697,6 @@ extern int		flag_iso_stop;	// flag blocco ricezione iso
 extern int		flash_prg;		// flag ricezione file programmazione flash attiva
 extern int		flash_write;	// flag programmazione flash attiva
 extern int		flash_error;	// flag di errore in lettura flash
-extern int		flag_extr;
 extern int		flag_run;		// opzioni stato di run
 extern int		fine_elab_iso;	// interrompe elaborazione iso
 extern int 		flag_run_int;
@@ -867,7 +866,6 @@ extern int		old_nbe;
 extern int 		old_cmi;
 extern int 		old_abf;
 extern int 		old_vcf;
-extern int 		old_msg;
 extern int 		old_INS;
 extern int 		old_INA;
 extern int 		old_IAX;
@@ -1414,5 +1412,6 @@ extern char* Rd_base_add;
 extern char* Rd_curr_add;
 extern char* Rd_fifo_pnt;
 extern float old_Percent;
+extern int cnt_resync_usb;
 
 #endif

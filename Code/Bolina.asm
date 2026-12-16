@@ -261,7 +261,6 @@ _Init_hw:
 	DM(_cnt_char_cmd) = R0;
 	DM(_flag_fifo_iso) = R0;
 	DM(_blocco_ricevuto) = R0;
-	DM(_flag_extr) = R0;
 	DM(_cage_fifo_in) = R0;
 	DM(_cage_fifo_out) = R0;
 	

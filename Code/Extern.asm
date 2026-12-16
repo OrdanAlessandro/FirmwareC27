@@ -29,7 +29,7 @@
 		_EN_HL_port, _EN_XY_port, _EN_ZK_port,_arresta_movimento,_acc_arresto,_IntFA2,_foo;
 
 // F -----------------------
-.extern _fb, _flag_extr, _flag_fifo_iso, _flag_move, _flag_host, _flag_run_int, _flash_prg, _flash_write,  _flash_tmp,
+.extern _fb, _flag_fifo_iso, _flag_move, _flag_host, _flag_run_int, _flash_prg, _flash_write,  _flash_tmp,
 		_Fix_velocita_riferimento,_Fxi_velocita_riferimento,_Fix_spazio_riferimento,
 		_Fxi_spazio_riferimento,_vettore_inizio_arresto,_Fault,_flag_auxrun_int,
 		_flag_arresto_sequenza,_flag_check_preset;
@@ -70,7 +70,7 @@
 .extern	_time_counter, _IntFA, _tx_reset;
 
 // U -----------------------
-.extern _usb_buf;
+.extern _usb_buf, _usb_bus_dummy;
 
 // V -----------------------
 .extern _Vs, _Vx, _V_nro, _V_addr, _vmm, _vect_addr, _vect_start_addr,

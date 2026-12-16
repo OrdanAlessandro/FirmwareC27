@@ -22,6 +22,7 @@ segment("pm_sdram") void Start_Up(void) {
 	Alarms = Alarms2 = 0;
 	ace_runtime = 0;
 	maz_runtime = 0;
+	cnt_resync_usb = 0;
 	
 	//Azzera la memoria per evitare che parta il controllo interrupt di accessori non presenti prima che vengano caricati i parametri!
 	Npar = (char*)&cksumm - (char*)&xpi +1;	// dati flash.
@@ -1092,7 +1093,6 @@ segment("pm_sdram") void Init_USB(void) {
 		cnt_char_cmd = 0;
 		cnt_char_str = 0;
 		blocco_ricevuto = 0;
-		flag_extr = 0;
 		Df_min_cr = L_CMD_B - 4000;
 
 		Rd_base_add = Rd_fifo;

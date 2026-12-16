@@ -28,10 +28,12 @@ extern char** msg_testi[];
 extern char** msg_cfg[];
 
 void Send_Vector(void);
+void Consuma_Cmd(int nchar);
 
 #define SIZE_STRINGA_CMD 600
+#define SIZE_GET_BUF 50		// dimensione di Get_buf (vedi Data_C.c)
 
-segment("dm_sdram") char	temp_buf[SIZE_STRINGA_CMD];
+segment("dm_sdram") char	temp_buf[SIZE_STRINGA_CMD+1];	// +1 per il terminatore
 
 //-------------------------------------------------------
 segment	("pm_sdram") void Polling(void) {
@@ -2159,14 +2161,20 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 
 
 	case RxTx_seq:
-		if(!cmd_get) j = (int)valore_float;
+		if(cmd_get)
+			return;
+			
+		j = (int)valore_float;
+
+		if(j > nro_max_vettori) j = nro_max_vettori;	// SqV e' un buffer circolare da nro_max_vettori elementi
+		if(j < 0) j = 0;
+	
 		for (i=0; i<j; i++) {
 				m=sprintf(usb_buf,"[%4d] %i,  %.3f,  %.3f,  %.3f,  %.3f,  %.3f, %.3f\r\n",
 				i+1,
 				SqV[i].len,
 				SqV[i].Vim, SqV[i].Vfm,	SqV[i].Vmt, SqV[i].Acc,	SqV[i].Kinterp_max,	SqV[i].Kinterp_fin);
 				Write_stringa(usb_buf,m);
-//					Polling();
 				Delay_Msec(50);
 		}
 		return;
@@ -3071,11 +3079,26 @@ segment("pm_sdram") void SendReference(){
 //				-1 se la riga supera i 200 caratteri
 
 
+// Aggiorna i contatori della fifo cmd condivisi con la ISR (Read_Usb_Run), che li incrementa.
+// Il decremento e' un read-modify-write: va eseguito con gli interrupt mascherati,
+// altrimenti un incremento della ISR potrebbe andare perso.
+segment("seg_pmco1") void Consuma_Cmd(int nchar) {
+
+	int mode1 = sysreg_read(sysreg_MODE1);
+
+	sysreg_bit_clr(sysreg_MODE1,IRPTEN);
+	cnt_char_cmd -= nchar;
+	cnt_stringa_cmd--;
+	if(mode1 & IRPTEN)
+		sysreg_bit_set(sysreg_MODE1,IRPTEN);
+}
+
+
 segment("seg_pmco1") int LeggiStringa(char *s, int *fifo_pnt, char *buff, int buff_size) {
 
 	int i=0;
+	int overflow=0;
 
-	flag_extr = 0;
 	if(cnt_stringa_cmd<=0)	return 0;
 
 	cnt_char_str=0;
@@ -3086,12 +3109,10 @@ segment("seg_pmco1") int LeggiStringa(char *s, int *fifo_pnt, char *buff, int bu
 		rx_nchar--;
 
 		if((s[*fifo_pnt]!=0x0D) && (s[*fifo_pnt]!=0x0A) && (s[*fifo_pnt]!=0x00)) {
-			buff[i]=s[*fifo_pnt];
-
-			i++;
-			if(i >	buff_size)
-				return -1;		// errore ricezione dati
-
+			if(i < buff_size)
+				buff[i++]=s[*fifo_pnt];
+			else
+				overflow=1;		// riga troppo lunga: la scarta fino a fine riga
 		}
 		cnt_char_str++;
 
@@ -3103,12 +3124,32 @@ segment("seg_pmco1") int LeggiStringa(char *s, int *fifo_pnt, char *buff, int bu
 			CountChar=0;
 		}
 
-	} while	(s[*fifo_pnt]!=0x0D);
+	} while((s[*fifo_pnt]!=0x0D) && (cnt_char_str <= cnt_char_cmd));
+	
+	// Il lettore ha scandito piu' caratteri di quelli ricevuti: e' uscito dai dati validi.
+	// Riallinea al puntatore di scrittura della ISR e azzera i contatori.
+	if(cnt_char_str > cnt_char_cmd) {
+		int mode1 = sysreg_read(sysreg_MODE1);
+		sysreg_bit_clr(sysreg_MODE1,IRPTEN);
+		*fifo_pnt = (int)(cmd_curr_add - cmd_fifo);
+		cnt_char_cmd = 0;
+		cnt_stringa_cmd = 0;
+		if(mode1 & IRPTEN)
+			sysreg_bit_set(sysreg_MODE1,IRPTEN);
+		cnt_resync_usb++;
+		return 0;
+	}
 
-	flag_extr = 1;
+	// Aggiorna subito i contatori (non piu' demandato alla ISR tramite flag_extr, che
+	// resta sempre 0 e quindi disattiva il relativo blocco in Read_Usb_Run).
+	// Questo vale anche in caso di riga scartata, altrimenti i contatori perdono la sincronia.
+	Consuma_Cmd(cnt_char_str);
+
+	if(overflow)
+		return -1;		// errore ricezione dati
+
 	return(i);
 }
-
 
 segment("pm_sdram") void Write_stringa(char *stringa, int len) {
 
@@ -3951,8 +3992,7 @@ segment("pm_sdram") void Send_All(int flag) {
 		Send_Iparm(Fault_s, RxTx_fls);
 		Send_Iparm(Percent, RxTx_prc);
 	
-		msg_numero=old_msg=98;
-		Send_Iparm(msg_numero, RxTx_msg);
+		Send_Iparm(98, RxTx_msg);
 	}
 }
 
@@ -4403,13 +4443,12 @@ segment("pm_sdram") void Send_Dia_Cu(void) {
 // ----------------------------------------------
 
 segment("pm_sdram") void Get_Val(void) {
-
-	int	i=0;
+int	i=0;
 	Get_buf[i] = 0x00;
 	while(*Get_pnt != ',' && *Get_pnt != 0x00){
-		Get_buf[i] = *Get_pnt;
+		if(i < SIZE_GET_BUF-1)	// evita overflow di Get_buf
+			Get_buf[i++] = *Get_pnt;
 		Get_pnt++;
-		i++;
 	}
 	Get_buf[i] = 0x00;
 	if(*Get_pnt != 0x00) Get_pnt++;

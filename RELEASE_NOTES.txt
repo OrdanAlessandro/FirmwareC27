@@ -7,6 +7,15 @@ Deprecated 	= Feature still present but scheduled for removal in future versions
 Package		= Packaging of a setup program that includes previous changes
 
 
+2026-12-16
+[Bugfix]
+	USB command reception: counters of the command fifo are now updated atomically by LeggiStringa (no more lost update through flag_extr, removed from Usb.asm and from the related declarations)
+	USB command reception: oversized lines are discarded up to the end of line keeping the counters aligned, temp_buf enlarged by one char
+	USB command reception: if the reader scans more characters than received, the fifo pointer and the counters are realigned to the write pointer (cnt_resync_usb counts the occurrences) instead of getting stuck or reading stale data
+	USB command reception: with the cable disconnected the FT245BM does not drive the data bus and the DSP read the last FSB word written to the CPLD (05 0D 2D 75, producing phantom commands); Read_Usb_Run now writes 0 to SDRAM (usb_bus_dummy) before reading USBRD so the bus reads 0, which is discarded (verified on the board)
+	Get_Val: fixed buffer overflow of Get_buf when a field is longer than the buffer (the value is now truncated)
+	\seq: the query form no longer uses an uninitialised count and the number of printed vectors is limited to nro_max_vettori
+
 2026-12-15
 [Bugfix]
 	Compilation with consistent version date

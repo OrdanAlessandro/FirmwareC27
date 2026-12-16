@@ -27,22 +27,6 @@
 
 Read_Usb_Run:
 
-	//Controllo se vi sono caratteri da decrementare per effetto
-	//della routine Leggi_stringa.
-	R0 = DM(_flag_extr);
-	r0 = pass r0;
-	if eq jump cmd_ctrl;
-	R0 = DM(_cnt_char_str);
-	R1 = DM(_cnt_char_cmd);
-	R1 = R1 - R0;
-	DM(_cnt_char_cmd) = R1;
-	R0 = DM(_cnt_stringa_cmd);	// decremento n° righe ricevute.
-	R0 = R0 - 1;
-	DM(_cnt_stringa_cmd) = R0;
-	R0 = 0;
-	DM(_flag_extr) = R0;
-
-cmd_ctrl:
     R0 = L_CMD_B;				// Controllo riempimento fifo
 	R1 = DM(_cnt_char_cmd);
 	comp(R1,R0);
@@ -52,6 +36,13 @@ wr_cmd_run:
 	
 	bit tst astat FLG2;			// dato presente?
 	if not tf jump no_data_rd;	// no
+
+	// Porta a 0 il bus dati con una scrittura in SDRAM (banco 0, nessun effetto).
+	// Con cavo USB scollegato l'FT245BM e' in reset e non pilota D0-D7: il bus
+	// mantiene l'ultimo valore scritto (parola FSB di Ciclo_FSB) e verrebbe letto
+	// come dato. Cosi' USBRD legge 0, che viene scartato sotto.
+	R0 = 0;
+	DM(_usb_bus_dummy) = R0;
 
 	R0 = DM(USBRD);				// legge dato
 

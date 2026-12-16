@@ -255,7 +255,6 @@ segment("dm_sdram") int		old_nbk;
 segment("dm_sdram") int		old_nbe;
 segment("dm_sdram") int 	old_cmi;
 segment("dm_sdram") int 	old_vcf;
-segment("dm_sdram") int 	old_msg;
 segment("dm_sdram") int 	old_INS;
 segment("dm_sdram") int 	old_INA;
 segment("dm_sdram") int 	old_IAX;
@@ -633,6 +632,8 @@ segment("dm_sdram") int		opz_controllo_intersezione = 1;
 segment("dm_sdram") int 	jog_device;
 segment("dm_sdram") bool	blocca_flash = false;
 segment("dm_sdram") float 	old_Percent = -1;
+segment("dm_sdram") int cnt_resync_usb = 0;
+segment("dm_sdram") int usb_bus_dummy = 0;	// solo asm: scrittura fittizia in SDRAM per portare a 0 il bus dati prima di leggere USBRD
 // eof
 
 
