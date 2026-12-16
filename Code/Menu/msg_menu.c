@@ -394,10 +394,9 @@ MSG(txt_aggH,
 
 MSG(messaggio_esito_contatto,
 //123456789ABCDEF0123456789ABCDEF
-"Z MISURATA DA   ZAM = %.3f",
-"Z MEASURED FROM ZAM = %.3f",
-"Z MEDIDO DESDE  ZAM = %.3f");
-
+"Z MISURATA:     ZAM = %.3f",
+"Z MEASURED:     ZAM = %.3f",
+"Z MEDIDO:       ZAM = %.3f");
 
 // --- msg ATC --------------------------------------------------
 

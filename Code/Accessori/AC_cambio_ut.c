@@ -149,6 +149,8 @@ cp01:
 //---------------------------------------------------
 
 segment("pm_sdram") int	CU_preset_utensile(int torre,float *opt_preset) {
+	
+	//se opt_preset è settato ==> M709 non aggiorna il CU ma setta opt_preset
 
 	if(!sdc) return(Fault=msg_cono_non_inserito);
 
@@ -444,6 +446,11 @@ segment("pm_sdram") int Seq_Cambio_Utensile(SUBPROGRAM_DATA *subp) {
 					*opt_preset = dzs;
 				else{
 					Mag_Utensili[Mag_torre_prelievo].preset = dzs;
+					
+					if((subp->function & I_funct)==0 || subp->I_value==1)
+						//Ripristina integrità utensile al primo preset
+						Mag_Utensili[Mag_torre_prelievo].integro = 0;
+					
 					CU_Aggiorna_Dati_Mag(Mag_torre_prelievo, 1);
 				}
 				subp->phase = 0;

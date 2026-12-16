@@ -2381,6 +2381,26 @@ segment("pm_sdram") int Subprogram_Common(SUBPROGRAM_DATA* subp) {
 		subp->phase = 0;
 		return 1;
 
+	case 460:{ //Accensione/Spegnimento motore V, W
+		float time = 1.; //sec
+		if(subp->function & T_funct) time = subp->T_value/1000.;
+		
+		// accensione/spegnimento motore V, W
+		if((subp->function & S_funct)!=0 && subp->S_value!=0){
+			//Accensione
+			int m = subp->S_value;
+			if(m > MAX_VEL_DIALAMA) m = MAX_VEL_DIALAMA;	// max 16 impulsi ogni 20 microsec	
+			if((subp->function & V_funct)!=0 && (VxAbi(Av) || DEFINED_DIA_MOTORE))	
+				DiaMotoreOn(m,MAX_VEL_DIALAMA,time);
+		}
+		else{
+			//Spegnimento	
+			if((subp->function & V_funct)!=0 && (VxAbi(Av) || DEFINED_DIA_MOTORE))	
+				Dia_Motore_Off();
+		}
+		subp->phase = 0;
+		break;}		
+		
 	case 445:
 		//Azzera posizione asse
 		if (subp->function & X_funct) Home_Azzera_Pos_Assi(Ax);

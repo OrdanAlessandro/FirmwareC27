@@ -51,23 +51,32 @@ segment("pm_sdram") float ApplicaDataProbing(void) {
 	return MAP[probe_pnt].zvalue;
 }
 
+
 segment("pm_sdram") int CageUp(bool check_sensor) {
+	
+	bool old_status = CHK_CAGE_UP;
 	
 	CAGE_UP;
 
-	if(check_sensor){
-		
-		int time_start = time_counter;
+	if(check_sensor && !Fault){
 	
-		//Attende eventuale pneumatismo alzato
-		if(!Fault && DEFINED_CHK_CAGE_UP){
+		if(!DEFINED_CHK_CAGE_UP)
+		{
+			if(!old_status)
+				Delay_Msec(500);
+		}
+		else
+		{
+			int time_start = time_counter;
+	
+			//Attende pneumatismo alzato
 			while(!CHK_CAGE_UP){
 				if(Check_Allarmi(chk_emergenza | 
 							 chk_selettore | 
 							 chk_pressione | 
 							 chk_user,
 							 0)) break;
-						 
+					 
 				if(time_counter-time_start>5000*msec){
 					Fault = msg_allarme_pneumatica_probe;
 					break;

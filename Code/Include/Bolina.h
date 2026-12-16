@@ -169,11 +169,7 @@
 
 
 /*Parametri limite Rd_fifo*/
-#define N_BLK 64						// numero byte di un blocco
-#define L_RD  5000						// dimensione fifo
-#define L_RD_D 4750						// limite n° caratteri per inserimento byte
-#define L_RD_R 128						// limite n° caratteri per sbloccare RX (Flag9 = 0)
-#define L_RD_B 64						// limite n° caratteri per bloccare RX (Flag9 = 1)
+#define L_RD  (0x0008d4c1-0x00074e21)	// dimensione fifo da LDF
 
 /*macro lettura scrittura EZ_USB */
 #define READ_USB	R0 = DM(USBRD);

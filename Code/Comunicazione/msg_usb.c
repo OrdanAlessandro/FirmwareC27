@@ -23,6 +23,9 @@ segment("seg_msg") char  S_iso[]="iso";
 segment("seg_msg") char  S_nbk[]="nbk";
 segment("seg_msg") char  S_nbe[]="nbe";
 
+
+segment("seg_msg") char  S_prc[]="prc";
+
 // richieste da host
 
 segment("seg_msg") char  S_ipa[]="ipa";
@@ -229,6 +232,7 @@ segment("seg_msg") char  S_sat[]="sat";
 
 // sottoprogrammi
 segment("seg_msg") char  S_PRG[]="PRG";
+segment("seg_msg") char  S_NSP[]="NSP";
 segment("seg_msg") char  S_SPR[]="SPR";
 segment("seg_msg") char  S_RPR[]="RPR";
 segment("seg_msg") char  S_XPR[]="XPR";
@@ -347,6 +351,8 @@ segment("seg_msg") char* cmd_usb_tot[]={
  S_iso,
  S_nbk,
  S_nbe,
+ 
+ S_prc,
  
  S_ipa,	// richieste da host
  S_all,
@@ -508,6 +514,7 @@ segment("seg_msg") char* cmd_usb_tot[]={
  S_sat,		// satinatrice
  
  S_PRG,	// programma residente
+ S_NSP,
  S_SPR,
  S_RPR,
  S_XPR,

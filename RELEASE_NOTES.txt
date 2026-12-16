@@ -7,6 +7,30 @@ Deprecated 	= Feature still present but scheduled for removal in future versions
 Package		= Packaging of a setup program that includes previous changes
 
 
+2026-12-15
+[Bugfix]
+	Compilation with consistent version date
+
+2026-10-07
+[Bugfix]
+	CHK_CAGE_UP and CHK_CAGE_DW were not really configured
+
+2026-10-05
+[Improvement]
+	Automatic reset of tool integrity in case of preset operation: managed by M709 command of M_PRESET_UT subprogram
+	
+2026-09-28
+[Improvement]
+	Added a 500ms wait time on CageUp function in absence of the UP sensor
+	
+2026-09-22
+[Bugfix]
+	Fixed major bugs in M264 P E command
+	
+2026-09-16
+[Bugfix]
+	Fixed minor bugs in C27
+
 2026-09-04
 [Bugfix]
 	Fixed various commands where sign inversion on the ABCVW axes was causing incorrect parameter values.

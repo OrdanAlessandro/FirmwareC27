@@ -340,6 +340,7 @@ typedef struct {
 typedef struct {
 	int		Opos;		// old pos
 	int		Spos;		// pos inviata
+	int		Sdis;		// distanza inviata
 	float	Jpos;		// pos asse a inizio jog
 	float	Ppos;		// pos asse a inizio pausa
 	int		Npos;		// pos da raggiungere

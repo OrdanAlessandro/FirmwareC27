@@ -7,13 +7,28 @@ segment("dm_sdram")	int	offset;
 segment("dm_sdram")	int	req_pos;
 
 
-segment("pm_sdram") void Dia_Motore_On(void) {
-	icf = (int) (kfresa * (float)vcf / (float)vmf);
+
+segment("pm_sdram") void DiaMotoreOn(float velocita_rpm,float max_rpm,float tempo_avvio_sec) {
+	
+	if(!DEFINED_DIA_MOTORE){
+		Fault = msg_non_implementato;
+		return;
+	}
+	
+	icf = (int) (kfresa * ((float)velocita_rpm)/max_rpm);
 	ANALOGICA_SPINDLE(icf);
 	Delay(400);
-
 	DIA_MOTORE_ON;
+	//Se già accesa, esce
+	if(stato_V_spindle) return;
+	//Altrimenti aspetta
 	stato_V_spindle = 1;
+	
+	if(tempo_avvio_sec)	Wait_Func(NULL,tempo_avvio_sec*1000);	
+}
+
+segment("pm_sdram") void Dia_Motore_On(void) {
+	DiaMotoreOn(vcf,vmf,0);
 }
 
 

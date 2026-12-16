@@ -387,7 +387,7 @@ extern	float	probe_zlimite;
 extern	float	probe_zsic;
 extern	float	probe_tolleranza_ricerca_centro;
 extern 	float 	probe_massima_ricerca;
-extern	DAA		daa_data[4];
+extern	DAA		daa_data[MAX_DAA];
 
 extern	int		probe_flag_R;
 extern	int		probe_addr_R;
@@ -836,7 +836,6 @@ extern int 		max_ricerca;
 // N
 extern int		nbk;
 extern int		nbe;
-extern int 		nbe_old;
 extern int		nvis;
 extern int		nro_riga_iso;	// nro della riga iso corrente
 extern int		nts;			// numero di torretta selezionata
@@ -899,7 +898,6 @@ extern PORTA_FSB seq_porte[];	// porte GSB
 extern int		Piano_lavoro;
 extern int		plc_device;		// plc device
 extern int		plc_opcode;		// plc codice operativo
-extern int		plc_addr;		// plc address
 extern int		plc_data;		// plc data
 extern int		plc_ingressi;
 extern int		plc_uscite;
@@ -1415,5 +1413,6 @@ extern char* cmd_base_add;
 extern char* Rd_base_add;
 extern char* Rd_curr_add;
 extern char* Rd_fifo_pnt;
+extern float old_Percent;
 
 #endif

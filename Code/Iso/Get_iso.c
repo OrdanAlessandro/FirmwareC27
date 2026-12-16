@@ -2878,6 +2878,9 @@ segment("pm_sdram") void Genera_Vettori(void) {
 					Insert_Vector(F_feed_rate);
 				}
 				
+				VETTORE_PROBING_FUNCTION *vpf = (VETTORE_PROBING_FUNCTION *)&Vc;
+				vpf->measure_function_id = 0;
+				
 				if(function_iso & P_funct){
 					if(P_value<0 || P_value>=MAX_TST_PUNTI){
 						Fault = msg_punti_mappatura;
@@ -2889,7 +2892,6 @@ segment("pm_sdram") void Genera_Vettori(void) {
 					}
 					
 					//Attivazione della cattura di un punto di tastatura notevole
-					VETTORE_PROBING_FUNCTION *vpf = (VETTORE_PROBING_FUNCTION *)&Vc;
 					vpf->probe_id = P_value;	//Indice tastatura dove salvare il dato
 					vpf->measure_function_id = E_value;
 					
@@ -3719,23 +3721,72 @@ segment("pm_sdram") void Genera_Vettori(void) {
 					Vc.wid = 0;
 				
 				
-					for(i=0;i<HMA;i++){
-						int axis = i;
-						int flag = X_funct<<axis;
-						
-						if(!(function_iso & flag))
-							continue;
-							
-						float pos = (&X_value)[i];
-						
-						function_iso &= ~flag;
-						(&Vc.xid)[axis] = pos;
-						Vc.flag_assi |= flag;
-						SetPosAbs(axis,pos);
-						UpdatePosIso(flag);
-						Asse_Fuori_Limite(axis,pos);
+					if((function_iso & X_funct) && VxAbi(Ax)){
+						function_iso &= X_funct_clear;
+						Vc.xid = X_value;
+						Vc.flag_assi |= xmove_c;
+						Asse_Fuori_Limite(Ax,Vc.xid);
+						SetPosAbs(Ax,Vc.xid);
+						UpdatePosIso(X_funct);
+					}
+					if((function_iso & Y_funct) && VxAbi(Ay)) {
+						function_iso &= Y_funct_clear;
+						Vc.yid = Y_value;
+						Vc.flag_assi |= ymove_c;
+						Asse_Fuori_Limite(Ay,Vc.yid);
+						SetPosAbs(Ay,Vc.yid);
+						UpdatePosIso(Y_funct);
+					}
+					if((function_iso & Z_funct) && VxAbi(Az)) {
+						function_iso &= Z_funct_clear;
+						Vc.zid = Z_value;
+						Vc.flag_assi |= zmove_c;
+						Asse_Fuori_Limite(Az,Vc.zid);
+						SetPosAbs(Az,Vc.zid);
+						UpdatePosIso(Z_funct);
+					}
+					if((function_iso & A_funct) && VxAbi(Aa)) {
+						function_iso &= A_funct_clear;
+						Vc.aid = A_value * sgA;
+						Vc.flag_assi |= amove_c;
+						Asse_Fuori_Limite(Aa,Vc.aid);
+						SetPosAbs(Aa,Vc.aid);
+						UpdatePosIso(A_funct);
+					}
+					if((function_iso & B_funct) && VxAbi(Ab)) {
+						function_iso &= B_funct_clear;
+						Vc.bid = B_value * sgB;
+						Vc.flag_assi |= bmove_c;
+						Asse_Fuori_Limite(Ab,Vc.bid);
+						SetPosAbs(Ab,Vc.bid);
+						UpdatePosIso(B_funct);
+					}
+					if((function_iso & C_funct) && VxAbi(Ac)) {
+						function_iso &= C_funct_clear;
+						Vc.cid = C_value * sgC;
+						Vc.flag_assi |= cmove_c;
+						Asse_Fuori_Limite(Ac,Vc.cid);
+						SetPosAbs(Ac,Vc.cid);
+						UpdatePosIso(C_funct);
+					}
+					if((function_iso & V_funct) && VxAbi(Av)) {
+						function_iso &= V_funct_clear;
+						Vc.vid = V_value * sgV;
+						Vc.flag_assi |= vmove_c;
+						Asse_Fuori_Limite(Av,Vc.vid);
+						SetPosAbs(Av,Vc.vid);
+						UpdatePosIso(V_funct);
+					}
+					if((function_iso & W_funct) && VxAbi(Aw)) {
+						function_iso &= W_funct_clear;
+						Vc.wid = W_value * sgW;
+						Vc.flag_assi |= wmove_c;
+						Asse_Fuori_Limite(Aw,Vc.wid);
+						SetPosAbs(Aw,Vc.wid);
+						UpdatePosIso(W_funct);
 					}
 					
+									
 					if(function_iso & F_funct) {
 						Vc.auxint = F_feed_rate;
 						Vc.auxfloat = F_value / 60.0;
@@ -4660,7 +4711,7 @@ segment("pm_sdram") int Cambio_Ut_ATC(void) {
 		return 0;
 	}
 	
-	if(m<1 || m>nmt) return msg_nro_torretta_errato;
+	if(m<1 || m>nmt) return (Fault = msg_nro_torretta_errato);
 
 	// controllo integrità lastra
 	if(ciu) {

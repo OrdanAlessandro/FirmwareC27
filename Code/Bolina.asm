@@ -30,7 +30,6 @@
 .GLOBAL	_Init_hw;
 .GLOBAL	_exit_int;
 .GLOBAL	_Jog_int;
-.GLOBAL	_exit_aux;
 .EXTERN	Modbus_TX, Modbus_RX;
 .extern _GB_filtroX, _GB_filtroY,_GB_filtra;
 .EXTERN	Agg_Pos_Encoder;
@@ -219,7 +218,7 @@ _Init_hw:
 
 	bit set	mode2 FLG0O;		// imposta linea FLG0 come output
 	bit set	mode2 FLG1O;		// imposta linea FLG1 come output
-	bit clr	mode2 FLG2O;		// imposta linea FLG2 come input
+	bit clr	mode2 FLG2O;		// imposta linea FLG2 come input (RXF# FTDI)
 	bit clr	mode2 FLG3O;		// imposta linea FLG3 come input
 
     bit	set astat FLG0;			// imposta linea FLG0 alta
@@ -651,15 +650,12 @@ lb_alm_end:
 _exit_int:
 
 //Gestione Fuzione ausiliaria
-	r0 = DM(_IntFA2);
-	r0 = pass r0;
-	if eq jump _exit_aux;
 	M12 = 0;
 	I12 = DM(_IntFA2);
-	call(M12,I12);
-	
-_exit_aux:
-	
+	r0 = I12;
+	r0 = pass r0;
+	if ne call(M12,I12);
+
 	call _Ciclo_FSB;		// lettura/scrittura porte GSB
 	call Read_Usb_Run;
 	
@@ -703,7 +699,7 @@ NO_PLC:
 	nop;
 timer_int.END:
 _exit_int.END:
-_exit_aux.END:
+
 
 
 

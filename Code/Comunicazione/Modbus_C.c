@@ -80,7 +80,7 @@ segment("pm_sdram") bool Plc_ElabAnswer(void){
 		//Aggiorna lo stato su skipper
 		if(plc_uscite_host != plc_uscite) {
 			plc_uscite_host = plc_uscite;
-			Send_Uplc(plc_addr, plc_uscite);
+			Send_Uplc(plc_uscite);
 		}
 	}
 	else if(tipo_com == MODBUS_READ)
@@ -172,7 +172,7 @@ segment("pm_sdram") void Plc_Handler(bool attesa_risposta) {
 	
 		if (plc_uscite_host != plc_uscite) {
 			plc_uscite_host = plc_uscite;
-			Send_Uplc(plc_addr, plc_uscite);
+			Send_Uplc(plc_uscite);
 		}
 	}
 	else{
@@ -203,11 +203,11 @@ segment("pm_sdram") void Plc_Handler(bool attesa_risposta) {
 			if (plc_uscite_old != plc_uscite || numero_pacchetti_read>10){
 				//Scrittura delle uscita alla variazione del registro oppure ogni 10 pacchetti
 				numero_pacchetti_read = 0;
-				Write_PlcAsync(1, 6, 16,plc_uscite);
+				Write_PlcAsync(PLC_MODBUS_ADDRESS, 6, 16,plc_uscite);
 				tipo_com = MODBUS_WRITE;
 			}
 			else{
-				Write_PlcAsync(1, 3, 20,1);
+				Write_PlcAsync(PLC_MODBUS_ADDRESS, 3, 20,1);
 				//Altrimenti lettura degli ingressi
 				tipo_com = MODBUS_READ;
 				numero_pacchetti_read++;
@@ -217,7 +217,7 @@ segment("pm_sdram") void Plc_Handler(bool attesa_risposta) {
 	
 	if(plc_ingressi_host != plc_ingressi){		// variazione I/O plc
 		plc_ingressi_host = plc_ingressi;
-		Send_Iplc(plc_addr, plc_ingressi);
+		Send_Iplc(plc_ingressi);
 	}
 	
 	if(plc_timeout_error>10 || plc_crc_error>10){

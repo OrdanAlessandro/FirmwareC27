@@ -118,6 +118,18 @@ JC_02:
 	f3 = dm(v_Fxi, i2);
 	f3 = f3 * f2;
 	r3 = fix f3;
+	
+	r5 = dm(v_lim, i2);				// vi sono limiti al movimento?
+	r5 = pass r5;
+	if eq jump JC_02_01;			// n
+	
+   	//Se il movimento a step è maggiore dello spazio residuo, mantiene lo spazio residuo
+	r4 = dm(v_Sr, i2);
+	comp(r4,r3);
+	if lt r3 = r4; 
+	
+JC_02_01:	
+	
 	dm(v_Sr, i2) = r3;				// spazio rimanente
 
 JC_03:

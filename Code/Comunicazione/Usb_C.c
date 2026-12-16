@@ -137,9 +137,14 @@ segment	("pm_sdram") void Polling(void) {
 		Send_Iparm(cmi,	RxTx_cmi);
 	}
 
-	if(nbe	!= nbe_old) {			// variazione di nbe
-		nbe_old	= nbe;
+	if(nbe	!= old_nbe) {			// variazione di nbe
+		old_nbe	= nbe;
 		Send_Iparm(nbe,	RxTx_nbe);
+	}
+	
+	if(Percent != old_Percent) {		// variazione di stato
+		old_Percent = Percent;
+		Send_Iparm(Percent, RxTx_prc);
 	}
 
 	if(vxi	!= old_vxi) {			// variazione di vxi
@@ -656,7 +661,7 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 
 	case RxTx_F25:
 		CheckSum(stringa_cmd);
-		Get_pnt=temp_buf+5;
+		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		Apc = atof(Get_buf);
 		Get_Val();
@@ -713,7 +718,9 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			Get_pnt=stringa_cmd+5;
 			Get_Val();
 			m = atoi(Get_buf);	//indice utensile
-			if(m<0||m>=NUM_CUSTOM_PAR) break;
+			if(m<0||m>=NUM_CUSTOM_PAR)
+				return;
+				
 			Get_Val();
 			custom_par[m].flag = atoi(Get_buf);
 			Get_Val();
@@ -730,7 +737,9 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		//Indice punto
 		Get_Val();
 		int i = atoi(Get_buf);
-		if(i<0 || i>=MAX_TST_PUNTI) return;
+		if(i<0 || i>=MAX_TST_PUNTI) 
+			return;
+			
 		//Set punto tastatura: utilizza il quinto, sesto e settimo bit di flag
 		//per selezionare la validità dei dati ricevuti. Se nessun dato è valido
 		//imposta il flag del punto di tastatura a 0
@@ -828,7 +837,9 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 				Get_pnt=stringa_cmd+5;
 				Get_Val();
 				int i = atoi(Get_buf);	//indice limite
-				if(i<0||i>=NUM_COLLISION_BOX) break;
+				if(i<0||i>=NUM_COLLISION_BOX)
+					return;
+					
 				Get_Val();
 				collision_box[i].flag = atoi(Get_buf);
 				Get_Val();
@@ -885,7 +896,9 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			Get_pnt=stringa_cmd+5;
 			Get_Val();
 			m = atoi(Get_buf);	//indice utensile
-			if(m<0||m>=NUM_CUSTOM_TOOL) break;
+			if(m<0||m>=NUM_CUSTOM_TOOL)
+				return;
+				
 			Get_Val();
 			custom_tool[m].flag = atoi(Get_buf);
 			Get_Val();
@@ -972,16 +985,20 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		int reg = atoi(Get_buf);			//numero del registro
+		
+		if(reg<0||reg>=NUM_SW_REGISTER)
+			return;
+		
 		Get_Val();
 		int status_mask = atoi(Get_buf);	//maschera di modifica dei bit
 		Get_Val();
 		int status_value = atoi(Get_buf);	//valore
-		if(0<=reg && reg<NUM_SW_REGISTER){
-			sw_register[reg] = (sw_register[reg] & (~status_mask)) | (status_value & status_mask);
-			old_sw_register[reg]	= sw_register[reg];
-			i=sprintf(usb_buf,"\\srg=%d,%d\r\n",reg,sw_register[reg]);
-			Write_stringa(usb_buf,i);
-		}
+		
+		sw_register[reg] = (sw_register[reg] & (~status_mask)) | (status_value & status_mask);
+		old_sw_register[reg]	= sw_register[reg];
+		i=sprintf(usb_buf,"\\srg=%d,%d\r\n",reg,sw_register[reg]);
+		Write_stringa(usb_buf,i);
+		
 		return;}			
 
 	case RxTx_smb:{
@@ -991,27 +1008,32 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		int reg = atoi(Get_buf);			//numero del registro
+		
+		if(reg<0||reg>=NUM_SW_REGISTER)
+			return;
+		
+		
 		Get_Val();
 		int status_mask = atoi(Get_buf);	//maschera di modifica dei bit
 		Get_Val();
 		int status_value = atoi(Get_buf);	//valore
-		if(0<=reg && reg<NUM_SW_REGISTER){
-			if(status_value!=0 && (sw_register[reg] & status_mask)!=0){
-				//Registro mutex già occupato
-				i=sprintf(usb_buf,"\\smb=0\r\n");
-				Write_stringa(usb_buf,i);
-			}
-			else{
-				sw_register[reg] = (sw_register[reg] & (~status_mask)) | (status_value & status_mask);
-				old_sw_register[reg]	= sw_register[reg];
-				//Registro mutex impostato!
-				i=sprintf(usb_buf,"\\smb=1\r\n");
-				Write_stringa(usb_buf,i);
-				//Aggiorna registro
-				i=sprintf(usb_buf,"\\srg=%d,%d\r\n",reg,sw_register[reg]);
-				Write_stringa(usb_buf,i);
-			}
+
+		if(status_value!=0 && (sw_register[reg] & status_mask)!=0){
+			//Registro mutex già occupato
+			i=sprintf(usb_buf,"\\smb=0\r\n");
+			Write_stringa(usb_buf,i);
 		}
+		else{
+			sw_register[reg] = (sw_register[reg] & (~status_mask)) | (status_value & status_mask);
+			old_sw_register[reg]	= sw_register[reg];
+			//Registro mutex impostato!
+			i=sprintf(usb_buf,"\\smb=1\r\n");
+			Write_stringa(usb_buf,i);
+			//Aggiorna registro
+			i=sprintf(usb_buf,"\\srg=%d,%d\r\n",reg,sw_register[reg]);
+			Write_stringa(usb_buf,i);
+		}
+		
 		return;}
 					
 //-----------------------------END-AUTOMATION ----------------------------------
@@ -1023,8 +1045,6 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 	case RxTx_nmv:	//Numero minomo vettori elaborati per avvio sequenza
 		Get_Iparm(&nro_min_vettori_exe, RxTx_nmv);	
 		return;
-	
-	
 	
 	case RxTx_mps:
 		if(cmd_get){
@@ -1365,6 +1385,11 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		if(cmd_get) Send_Iparm(nbe, RxTx_nbe);
 		return;
 
+	case RxTx_prc://Percentuale corrente
+		Get_Iparm(&Percent, RxTx_prc);
+		if(!cmd_get && menu_corrente == VEL_view) VEL_view_update();
+		return;
+			
 	case RxTx_lrq:	// luxottica request
 		if(!cmd_get) Lreq = save_lrq = (int)valore_float;
 		else Send_Iparm(save_lrq, RxTx_lrq);
@@ -1466,6 +1491,7 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 				erase_blk = flash_prg =	flash_write = flash_error =0;
 				Npar = (char*)&cksumm -	(char*)&xpi +1;	// dati	flash.
 				memset((char*)&xpi,0,Npar);
+				Send_All(0);
 			}
 			else if(rid == Rid_procedure){
 				//Richiesta procedura iso, ritorna l'indirizzo, se valido, della procedura
@@ -1611,6 +1637,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf);
+		
+		if(i<0 || i>=MAX_G54)
+			return;
+		
 		Get_Val();
 		G54[i].xpos = atof(Get_buf);
 		Get_Val();
@@ -1621,22 +1651,6 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		G54[i].hpos = atof(Get_buf);
 		return;
 
-// posizione finale assi ------------------------------------------------
-
-/*
-	case RxTx_pfa:				// posizione finale assi
-		CheckSum(stringa_cmd);
-		Get_pnt=stringa_cmd+5;
-		Get_Val();
-		fpf = atoi(Get_buf);	// flag
-		Get_Val();
-		xpf = atof(Get_buf);	// posizione finale x
-		Get_Val();
-		ypf = atof(Get_buf);	// posizione finale y
-		Get_Val();
-		zpf = atof(Get_buf);	// posizione finale z
-		return;
-*/
 
 // dimensione piano -----------------------------------------------------
 
@@ -1760,10 +1774,6 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 
 	case RxTx_cmu:	// configura magazzino utensili
 		Get_Iparm(&cmu,	RxTx_cmu);
-		
-//			nmt = 1;	// default n.ro max torrette
-//			if(cgm == TGM_ATC && cmu == TMU_STD) nmt = 7;
-//			if(cgm == TGM_ATC && (cmu == TMU_GS || cmu == TMU_DS)) nmt = 10;
 		return;
 
 	case RxTx_cgd:	// configura gruppo diamantatrice
@@ -1790,6 +1800,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf) -1;
+		
+		if(i<0 || i>=MAX_MULTIMANDRINO)
+			return;
+			
 		Get_Val();
 		MMandrino[i].abm =	atoi(Get_buf);
 		Get_Val();
@@ -1808,140 +1822,132 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 // preset utensile -------------------------------------------------
 
 
-		case RxTx_xsp:	// posizione x sensore di preset
-			Get_Fparm(&xsp,	RxTx_xsp);
-			return;
+	case RxTx_xsp:	// posizione x sensore di preset
+		Get_Fparm(&xsp,	RxTx_xsp);
+		return;
 
-		case RxTx_ysp:	// posizione y sensore di preset
-			Get_Fparm(&ysp,	RxTx_ysp);
-			return;
+	case RxTx_ysp:	// posizione y sensore di preset
+		Get_Fparm(&ysp,	RxTx_ysp);
+		return;
 
-		case RxTx_zsp:	// posizione z sensore di preset
-			Get_Fparm(&zsp,	RxTx_zsp);
-			return;
+	case RxTx_zsp:	// posizione z sensore di preset
+		Get_Fparm(&zsp,	RxTx_zsp);
+		return;
 
-		case RxTx_asp:	// altezza sensore di preset
-			Get_Fparm(&asp,	RxTx_asp);
-			return;
+	case RxTx_asp:	// altezza sensore di preset
+		Get_Fparm(&asp,	RxTx_asp);
+		return;
 
-		case RxTx_dzs:	// discesa z sul sensore
-			Get_Fparm(&dzs,	RxTx_dzs);
-			return;
+	case RxTx_dzs:	// discesa z sul sensore
+		Get_Fparm(&dzs,	RxTx_dzs);
+		return;
 
-		case RxTx_mdz:	// max discesa z
-			Get_Fparm(&mdz,	RxTx_mdz);
-			return;
+	case RxTx_mdz:	// max discesa z
+		Get_Fparm(&mdz,	RxTx_mdz);
+		return;
 
-		case RxTx_zam:	// spessore materiale
-			Get_Fparm(&zam,	RxTx_zam);
-			return;
+	case RxTx_zam:	// spessore materiale
+		Get_Fparm(&zam,	RxTx_zam);
+		return;
 
-		case RxTx_Ram:	// spessore materiale di riferimento
-			Get_Fparm(&Ram,	RxTx_Ram);
-			return;
-			
-		case RxTx_opp:	// opzioni preset
-			Get_Iparm(&opp,	RxTx_opp);
-			return;
+	case RxTx_Ram:	// spessore materiale di riferimento
+		Get_Fparm(&Ram,	RxTx_Ram);
+		return;
 		
-		case RxTx_tpu:	// tolleranza preset utensile
-			Get_Fparm(&tpu, RxTx_tpu);
-			return;
+	case RxTx_opp:	// opzioni preset
+		Get_Iparm(&opp,	RxTx_opp);
+		return;
+	
+	case RxTx_tpu:	// tolleranza preset utensile
+		Get_Fparm(&tpu, RxTx_tpu);
+		return;
 
 // controllo allarmi ----------------------------------------------
 
 
-		case RxTx_cka:	// controllo allarmi
-			Get_Iparm(&cka,	RxTx_cka);
-			return;
+	case RxTx_cka:	// controllo allarmi
+		Get_Iparm(&cka,	RxTx_cka);
+		return;
 
-		case RxTx_saz:	// stato azionamenti
-			Get_Iparm(&saz,	RxTx_saz);
-			return;
+	case RxTx_saz:	// stato azionamenti
+		Get_Iparm(&saz,	RxTx_saz);
+		return;
 
-		case RxTx_maz:	// maschera azionamenti
-			Get_Iparm(&maz,	RxTx_maz);
-			return;
+	case RxTx_maz:	// maschera azionamenti
+		Get_Iparm(&maz,	RxTx_maz);
+		return;
 
 
 // porte di I/O	----------------------------------------------------
 
 
-		case RxTx_ins:	// porta INS
-			if(cmd_get) Send_Iparm(INS_port, RxTx_ins);
-			return;
-
-		case RxTx_iax:	// porta IAX
-			if(cmd_get) Send_Iparm(IAX_port, RxTx_iax);
+	case RxTx_ins:	// porta INS
+		if(cmd_get) Send_Iparm(INS_port, RxTx_ins);
 		return;
 
-		case RxTx_ina:	//porta	INA
-			if(cmd_get) Send_Iparm(INA_port, RxTx_ina);
-			return;
+	case RxTx_iax:	// porta IAX
+		if(cmd_get) Send_Iparm(IAX_port, RxTx_iax);
+	return;
 
-		case RxTx_saa:	//porta	SAA
-			if(cmd_get) Send_Iparm(SAA_port, RxTx_saa);
-			return;
+	case RxTx_ina:	//porta	INA
+		if(cmd_get) Send_Iparm(INA_port, RxTx_ina);
+		return;
 
-		case RxTx_iav:	//porta	IAV
-			if(cmd_get) Send_Iparm(IAV_port, RxTx_iav);
-			return;
+	case RxTx_saa:	//porta	SAA
+		if(cmd_get) Send_Iparm(SAA_port, RxTx_saa);
+		return;
 
-		case RxTx_ou1:	// per imporre una scrittura nella porta OUT
-			Get_Iparm(&OUT1_port, RxTx_ou1);
-			return;
+	case RxTx_iav:	//porta	IAV
+		if(cmd_get) Send_Iparm(IAV_port, RxTx_iav);
+		return;
 
-		case RxTx_ou2:	// per imporre una scrittura nella porta OUTB
-			Get_Iparm(&OUTB_port, RxTx_ou2);
-			return;
+	case RxTx_ou1:	// per imporre una scrittura nella porta OUT
+		Get_Iparm(&OUT1_port, RxTx_ou1);
+		return;
 
-		case RxTx_ru1:	// stato di reset porta	OUT1
-			Get_Iparm(&rout1, RxTx_ru1);
-			return;
+	case RxTx_ou2:	// per imporre una scrittura nella porta OUTB
+		Get_Iparm(&OUTB_port, RxTx_ou2);
+		return;
 
-		case RxTx_ru2:	// stato di reset porta	OUTB
-			Get_Iparm(&rout2, RxTx_ru2);
-			return;
-			
-		case RxTx_of1:	// xor porta OUT1
-			Get_Iparm(&i, RxTx_of1);
-			OUT1_port ^= i;
-			return;
+	case RxTx_ru1:	// stato di reset porta	OUT1
+		Get_Iparm(&rout1, RxTx_ru1);
+		return;
 
-		case RxTx_of2:	// xor porta UTB
-			Get_Iparm(&i, RxTx_of2);
-			OUTB_port ^= i;
-			return;
+	case RxTx_ru2:	// stato di reset porta	OUTB
+		Get_Iparm(&rout2, RxTx_ru2);
+		return;
+		
+	case RxTx_of1:	// xor porta OUT1
+		Get_Iparm(&i, RxTx_of1);
+		OUT1_port ^= i;
+		return;
 
-		case RxTx_ipl:	// ingressi plc
-			if(!cmd_get){
-				CheckSum(stringa_cmd);
-				Get_pnt=stringa_cmd+5;
-				Get_Val();
-				i = atoi(Get_buf);
-				Get_Val();
-				plc_ingressi = atoi(Get_buf);
-			}
-			else
-				Send_Iplc(plc_addr, plc_ingressi);
-			return;
+	case RxTx_of2:	// xor porta UTB
+		Get_Iparm(&i, RxTx_of2);
+		OUTB_port ^= i;
+		return;
 
-		case RxTx_upl:	// uscite plc
-			if(!cmd_get){
-				CheckSum(stringa_cmd);
-				Get_pnt=stringa_cmd+5;
-				Get_Val();
-				i = atoi(Get_buf);
-				Get_Val();
-				plc_uscite = atoi(Get_buf);
-			}
-			else
-				Send_Uplc(plc_addr, plc_uscite);
-			return;
-			
-		case RxTx_rpl:	// reset uscite plc
-			Get_Iparm(&rpl, RxTx_rpl);
-			return;
+	case RxTx_ipl:	// ingressi plc
+		if(cmd_get)
+			Send_Iplc(plc_ingressi);
+		return;
+
+	case RxTx_upl:	// uscite plc
+		if(!cmd_get){
+			CheckSum(stringa_cmd);
+			Get_pnt=stringa_cmd+5;
+			Get_Val();
+			i = atoi(Get_buf);
+			Get_Val();
+			plc_uscite = atoi(Get_buf);
+		}
+		else
+			Send_Uplc(plc_uscite);
+		return;
+		
+	case RxTx_rpl:	// reset uscite plc
+		Get_Iparm(&rpl, RxTx_rpl);
+		return;
 
 
 // cambio utensile -------------------------------------------------
@@ -1972,7 +1978,7 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 	case RxTx_cil:	// controllo integrità lastre
 		CheckSum(stringa_cmd);
 		Get_pnt=stringa_cmd+5;
-
+		
 		for (i=0; i<11;i++) {
 			Get_Val();
 			Lastre[i] = atoi(Get_buf);
@@ -1990,6 +1996,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf);
+		
+		if(i<0 || i>=MAX_UTENSILI)
+			return;
+		
 		Get_Val();
 		Mag_Utensili[i].stato	= atoi(Get_buf);
 		Get_Val();
@@ -2172,6 +2182,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf);
+		
+		if(i<0 || i>=MAX_CFA)
+			return;
+		
 		Get_Val();
 		cfg_ax[i].Pa = atoi(Get_buf);	// presenza asse
 		Get_Val();
@@ -2272,6 +2286,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf);
+		
+		if(i<0 || i>=4)
+			return;
+		
 		Get_Val();
 		Lastra[i].flag = atoi(Get_buf);
 		Get_Val();
@@ -2300,6 +2318,12 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		//Indice della lastra
 		Get_Val();
 		i = atoi(Get_buf);
+		
+		
+		if(i<0 || i>=4)
+			return;
+		
+		
 		//Flag lastra: 0x1==>valida, 0x8==>eseguito allineamento
 		Get_Val();
 		Lastra[i].flag = atoi(Get_buf);
@@ -2426,6 +2450,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		i = atoi(Get_buf) -1;
+		
+		if(i<0 || i>=MAX_DAA)
+			return;
+		
 		Get_Val();
 		daa_data[i].flag = atoi(Get_buf);
 		Get_Val();
@@ -2746,6 +2774,12 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			Get_Val();
 			i = atoi(Get_buf);		// numero prg
 			m = i - 1;
+			
+			if(m<0 || m>=MAX_SOTTOPROGRAMMI)
+				//Segnalare l'errore
+				return;	
+			
+			
 			Get_Val();
 			int k = atoi(Get_buf);		// numero char
 			Get_Val();
@@ -2754,10 +2788,7 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			int maxsub = MAX_SOTTOPROGRAMMI;
 			int size = SIZE_COMANDI_SOTTOPROGRAMMA;
 			
-			if(m>=MAX_SOTTOPROGRAMMI){
-				//Segnalare l'errore
-				return;	
-			}
+			
 			
 			if(k>=SIZE_COMANDI_SOTTOPROGRAMMA){
 				//Segnalare l'errore
@@ -2779,6 +2810,27 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			sottoprogrammi[m].checksum = j;
 			memset(sottoprogrammi[m].buffer, 0xff, SIZE_COMANDI_SOTTOPROGRAMMA);
 			memmove(sottoprogrammi[m].buffer,Get_pnt, k);
+		}
+		return;
+		
+	case RxTx_NSP:
+		//Set Numero Sottoprogrammi validi in memoria, oppure richiede numero Sottoprogrammi validi
+		if(cmd_get){
+			int m;
+			for(m = 0; m<MAX_SOTTOPROGRAMMI;m++){
+				if(sottoprogrammi[m].numero_sottoprogramma != m+1)
+				break;	//m+1 poichè il sottoprogramma in pos. 0 è il numero 1
+			}
+			int i=snprintf(usb_buf,SIZEOF_USB_BUF, "\\NSP=%d\r\n",m);
+			Write_stringa(usb_buf,i);
+		}
+		else{
+			Get_pnt=stringa_cmd+5;
+			Get_Val();
+			m = atoi(Get_buf);
+			if(m<0 || m>=MAX_SOTTOPROGRAMMI)
+				return;
+			memset(&sottoprogrammi[m],0,(MAX_SOTTOPROGRAMMI-m)*sizeof(SOTTOPROGRAMMA));
 		}
 		return;
 
@@ -2830,6 +2882,10 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 			Get_pnt=stringa_cmd+5;
 			Get_Val();
 			m = atoi(Get_buf);		
+			
+			if(m<0 || m>=MAX_REFERENCE)
+				return;
+			
 			reference[m].codice = m;			// numero reference
 			Get_Val();
 			reference[m].scheda = atoi(Get_buf);// numero scheda
@@ -2866,7 +2922,11 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 		CheckSum(stringa_cmd);
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
-		m = atoi(Get_buf);		
+		m = atoi(Get_buf);	
+		
+		if(m<0 || m>=MAX_REFERENCE)
+			return;
+			
 		reference[m].codice = m;			// numero reference
 		Get_Val();
 		reference[m].scheda = atoi(Get_buf);// numero scheda
@@ -2893,7 +2953,7 @@ segment ("pm_sdram") void Gestione_Str_Cmd(char *stringa_cmd,int nchar) {
 
 					
 	case RxTx_m3d:
-//			copy_string_lcd(2,1,stringa_cmd+5);
+
 		Get_pnt=stringa_cmd+5;
 		Get_Val();
 		Vx[Ax].DiffGB = atoi(Get_buf);	// pos X
@@ -3082,9 +3142,9 @@ segment("pm_sdram") void Send_Pos_Assi(int flag) {
 	for (i=0; i<HMA; i++) {
 		if(!Vx[i].Pa) continue;
 		if(Vx2[i].Spos != Vx[i].Cpos || flag) {
-
-			Vx2[i].Spos = Vx[i].Cpos;
-			value =	(float)Vx[i].Cpos * Vx[i].Fix;
+			float cpos = Vx[i].Cpos;
+			Vx2[i].Spos = cpos;
+			value =	(float)cpos * Vx[i].Fix;
 			value+=((float)Vx[i].Ngiri * Vx[i].Pv);
 
 			j=sprintf(usb_buf,"\\xpc=%.3f\r\n", value);
@@ -3111,9 +3171,9 @@ segment("pm_sdram") void Send_Dist_Assi(int flag) {
 
 	float	value;
 
-	if(flag) Vx2[Ax].Spos = -1;
-	if(Vx2[Ax].Spos != Vx[Ax].Cpos) {
-		Vx2[Ax].Spos = Vx[Ax].Cpos;
+	if(flag) Vx2[Ax].Sdis = -1;
+	if(Vx2[Ax].Sdis != Vx[Ax].Cpos) {
+		Vx2[Ax].Sdis = Vx[Ax].Cpos;
 		value =	0.0;
 		if(status & stato_run)	{
 			if(SqV[vct_out].flag_assi & xmove_c) {		// se movimento	non nullo, asse	da muovere
@@ -3124,9 +3184,9 @@ segment("pm_sdram") void Send_Dist_Assi(int flag) {
 		Send_Fparm(value, RxTx_xds);
 	}
 
-	if(flag) Vx2[Ay].Spos = -1;
-	if(Vx2[Ay].Spos != Vx[Ay].Cpos) {
-		Vx2[Ay].Spos = Vx[Ay].Cpos;
+	if(flag) Vx2[Ay].Sdis = -1;
+	if(Vx2[Ay].Sdis != Vx[Ay].Cpos) {
+		Vx2[Ay].Sdis = Vx[Ay].Cpos;
 		value =	0.0;
 		if(status & stato_run)	{
 			if(SqV[vct_out].flag_assi & ymove_c) {		// se movimento	non nullo, asse	da muovere
@@ -3137,9 +3197,9 @@ segment("pm_sdram") void Send_Dist_Assi(int flag) {
 		Send_Fparm(value, RxTx_yds);
 	}
 
-	if(flag) Vx2[Az].Spos = -1;
-	if(Vx2[Az].Spos != Vx[Az].Cpos) {
-		Vx2[Az].Spos = Vx[Az].Cpos;
+	if(flag) Vx2[Az].Sdis = -1;
+	if(Vx2[Az].Sdis != Vx[Az].Cpos) {
+		Vx2[Az].Sdis = Vx[Az].Cpos;
 		value =	0.0;
 		if(status & stato_run)	{
 			if(SqV[vct_out].flag_assi & zmove_c) {		// se movimento	non nullo, asse	da muovere
@@ -3813,6 +3873,19 @@ segment("pm_sdram") void Send_All(int flag) {
 		}
 	}
 	
+	
+	
+	// [configurazione IO]
+	if(!flag || (flag==Rid_conf_IO)) {
+			
+		Send_Iparm(nio,RxTx_nio);
+		Send_Iparm(rout1,RxTx_ru1);
+		Send_Iparm(rout2,RxTx_ru2);
+		Send_Iparm(rpl,RxTx_rpl);
+		
+		Send_Iparm(Rid_conf_IO, RxTx_rid);
+	}
+	
 	// [parametri controllo velocita]
 	if(!flag || (flag==Rid_par_vel))	{
 		//Velocita intersezione
@@ -3871,12 +3944,13 @@ segment("pm_sdram") void Send_All(int flag) {
 		Send_Iparm(Rid_rpp, RxTx_rid);
 	}
 	
-	// reset uscite
-	if(!flag) {
-		Send_Iparm(rout1,RxTx_ru1);
-		Send_Iparm(rout2,RxTx_ru2);
-		Send_Iparm(rpl,RxTx_rpl);
-
+	
+	if(!flag){
+		Send_Iparm(Fault, RxTx_flt);
+		Send_Iparm(Fault_p, RxTx_flp);
+		Send_Iparm(Fault_s, RxTx_fls);
+		Send_Iparm(Percent, RxTx_prc);
+	
 		msg_numero=old_msg=98;
 		Send_Iparm(msg_numero, RxTx_msg);
 	}
@@ -4402,15 +4476,15 @@ segment ("pm_sdram") void Send_Sparm(char* dato, int nro_stringa) {
 // ----------------------------------------------
 
 
-segment("pm_sdram") void Send_Iplc(int plc_addr, int iplc) {
-
+segment("pm_sdram") void Send_Iplc(int iplc) {
+	int plc_addr=PLC_MODBUS_ADDRESS;
 	int	i=sprintf(usb_buf,"\\%s=%i,%i\r\n",	cmd_usb_tot[RxTx_ipl], plc_addr, iplc);
 	Write_stringa(usb_buf,i);
 }
 
 
-segment("pm_sdram") void Send_Uplc(int plc_addr, int uplc) {
-
+segment("pm_sdram") void Send_Uplc(int uplc) {
+	int plc_addr=PLC_MODBUS_ADDRESS;
 	int	i=sprintf(usb_buf,"\\%s=%i,%i\r\n",	cmd_usb_tot[RxTx_upl], plc_addr, uplc);
 	Write_stringa(usb_buf,i);
 }

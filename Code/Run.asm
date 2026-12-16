@@ -561,7 +561,19 @@ RA02_arresto:
 
 RA03:
 
-// --- controllo fine movimento --------------------------------------------
+	//Verifica lettura da calibro lineare
+	r4 = dm(idx_flag_assi, i3);
+	btst r4 BY gage_on;			// tastatura in corso?
+	if sz jump check_fine_movimento;			// n
+	
+	//Tastatura in corso, aggiorna dati di lettura
+	call UpdateCalReadData;
+	
+	//Ripristina eventuali registri modificati da UpdateCalReadData
+	i3 = dm(_vect_addr);
+	r4 = dm(idx_flag_assi, i3);
+		
+check_fine_movimento:
 
 	r1 = dm(idx_len, i3);		// confronto lunghezza vettore
 	r2 = dm(_Sp);				// con spazio percorso
@@ -744,7 +756,7 @@ _CheckContattoCalibro:
 	f1 = dm(_pos_corrente_mm_cage);
 	f2 = dm(_pos_intermedia_cage);
 	comp(f1,f2);
-	if lt jump _exit_aux;
+	if lt rts;
 	nop;
 	nop;
 arresto:
@@ -757,7 +769,7 @@ arresto:
 	f2 = dm(_Va);
 	f1 = 0;
 	comp(f1,f2);
-	if ne jump _exit_aux;	
+	if ne rts;	
 	nop;
 	nop;
 	//Preset completato,revoca flag run
@@ -766,7 +778,7 @@ arresto:
 	r4 = 2;
 	dm(_flag_check_preset) = r4;
 	
-	jump _exit_aux;
+	rts;
 	nop;
 	nop;
 	nop;
@@ -784,7 +796,7 @@ _CheckContattoTastatore:
 	//Verifica attivazione sgn preset
 	r2 = dm(_INS_port);				// read porta sensori
 	btst r2 by SENSZDW;				// sensore preset attivo?
-	if not sz jump _exit_aux;;				// no: continua
+	if not sz rts;				// no: continua
 	nop;
 	nop;
 arresto1:
@@ -797,7 +809,7 @@ arresto1:
 	dm(_flag_run_int) = r2;
 	r2 = 1;
 	dm(_flag_check_preset) = r2;
-	jump _exit_aux;
+	rts;
 	nop;
 	nop;
 _CheckContattoTastatore.end:

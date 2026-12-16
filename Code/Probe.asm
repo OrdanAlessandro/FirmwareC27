@@ -15,6 +15,7 @@
 
 .GLOBAL _CalData_MinMax;
 .GLOBAL _CalData_DerivativeMinMax;
+.GLOBAL	UpdateCalReadData;
 
 .SEGMENT/PM  seg_pmco1;
 

@@ -141,6 +141,7 @@ int  Diacu_Off(int mode);
 void DiacuLama_Off(void);
 void Dia_Azzera_Pos_Assi(int asse);
 void Dia_Motore_On(void);
+void DiaMotoreOn(float velocita_rpm,float max_rpm,float tempo_avvio_sec);
 
 // E ---------------------------------------
 void elabora_dati_iso(void);
@@ -327,8 +328,8 @@ void Send_Pos_Iniziali(void);
 void Send_Mag(int torre);
 void Send_Pos_Assi(int flag);
 void Send_Preset_Mag(int torre);
-void Send_Iplc(int plc_addr, int iplc);
-void Send_Uplc(int plc_addr, int uplc);
+void Send_Iplc(int iplc);
+void Send_Uplc(int uplc);
 void Send_Sparm(char* dato, int nro_stringa);
 int  Sequenza_Assi(char *seq, int torre);
 void Set_Mov_Min(void);
@@ -483,6 +484,7 @@ void Clear_Vettore_Corrente(void);
 int Seq_Lama_GetAbs(SUBPROGRAM_DATA *subp,V9 *pos,int *move_assi);
 void RecuperoPosizioneZeroEncoder(POS_ASSI_DATA *data, bool send_pos_to_host);
 int SalvaResidenti(int flash_area);
+void VEL_view_update(void);
 
 #endif
 

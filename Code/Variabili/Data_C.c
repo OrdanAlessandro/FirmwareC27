@@ -229,7 +229,6 @@ segment("dm_sdram") int		menu_move_axis;		// =1 se il menu prevede il mov. assi 
 // N
 segment("dm_sdram") int		nbk;
 segment("dm_sdram") int		nbe;
-segment("dm_sdram") int 	nbe_old;
 segment("dm_sdram") int		nvis;
 segment("dm_sdram") int		nro_riga_iso;	// nro della riga iso corrente
 segment("dm_sdram") int		nts;			// numero di torretta selezionata
@@ -289,7 +288,6 @@ segment("seg_dmda1") PORTA_FSB seq_porte[7];	// porte GSB
 segment("dm_sdram") int		Piano_lavoro;
 segment("dm_sdram")	int		plc_device;		// plc device
 segment("dm_sdram")	int		plc_opcode;		// plc codice operativo
-segment("dm_sdram")	int		plc_addr;		// plc address
 segment("dm_sdram")	int		plc_data;		// plc data
 segment("dm_sdram") int		plc_ingressi;
 segment("dm_sdram") int		plc_uscite;
@@ -634,7 +632,7 @@ segment("dm_sdram") int		opz_controllo_curvatura = 1;
 segment("dm_sdram") int		opz_controllo_intersezione = 1;
 segment("dm_sdram") int 	jog_device;
 segment("dm_sdram") bool	blocca_flash = false;
-
+segment("dm_sdram") float 	old_Percent = -1;
 // eof
 
 

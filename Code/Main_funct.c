@@ -148,6 +148,7 @@ segment("pm_sdram") void Start_Up(void) {
 	if(acs & Carica_lastra3) ccl = CL_RULLI;
 	cage_fifo_in = cage_fifo_out = 0;
 	if(timeout_attesa_carico<0) timeout_attesa_carico=0;
+	opt &= (opt_next-1);
 	
 		//Se la variabile non è mai stata inizializzata
 	if(flv & (~flv_mask)) flv = flv_abil_ch1;	//Imposta la pompa come singolo canale e lo abilita!
@@ -252,9 +253,10 @@ segment("pm_sdram") void Start_Up(void) {
 		if(fvrs<20260302)
 			memset(&safety_position,0,sizeof(safety_position));
 			
-		if(fvrs<20241105){
+		if(fvrs<20260915){
 			memset(collision_box,0,NUM_COLLISION_BOX*sizeof(COLLISION_BOX));
 			memset(collision_box_R,0,NUM_COLLISION_BOX*sizeof(COLLISION_BOX));
+			opt &= ~opt_collision_box;
 		}
 	}
 	fvrs_R = fvrs = DATA_LOADER;
@@ -632,27 +634,6 @@ segment("pm_sdram") int Delay(int dly) {
 }
 
 
-
-//-------------------------------ASSE V come MANDRINO
-
-segment("pm_sdram") void V_Avvio(float velocita_rpm,float tempo_avvio_sec) {
-	
-		
-	if(DEFINED_DIA_MOTORE){
-		icf = (int) (kfresa * ((float)velocita_rpm)/MAX_VEL_DIALAMA);
-		ANALOGICA_SPINDLE(icf);
-		Delay(400);
-		DIA_MOTORE_ON;
-		//Se già accesa, esce
-		if(stato_V_spindle) return;
-		//Altrimenti aspetta
-		stato_V_spindle = 1;
-		Wait_Func(NULL,tempo_avvio_sec*1000);
-		return;
-	}
-	
-	Fault = msg_non_implementato;
-}
 
 // -------------------------------------------------------------------------
 

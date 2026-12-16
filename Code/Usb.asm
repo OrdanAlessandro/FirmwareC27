@@ -49,14 +49,15 @@ cmd_ctrl:
 	if ge jump end_wr_run; 	 	// se n° caratteri ricevuti > L_CMD_B allora esci
 
 wr_cmd_run:
+	
 	bit tst astat FLG2;			// dato presente?
-	if not tf jump end_wr_run;	// no
+	if not tf jump no_data_rd;	// no
 
 	R0 = DM(USBRD);				// legge dato
 
 	R0 = FEXT R0 BY 0:8;		// filtro primi 8 bit
 	r0 = pass r0;				// ignora carattere nullo
-	if eq jump no_str_run;
+	if eq jump end_wr_run;
 
 	B4 = DM(_cmd_base_add);		// pnt a fifo cmd
 	I4 = DM(_cmd_curr_add);
@@ -72,22 +73,21 @@ wr_cmd_run:
 
 	R1 = 0xD;					// controllo se R0 = 0xD => incremento n° stringhe
 	comp(R0,R1);
-	if ne jump no_str_run;
+	if ne jump end_wr_run;
     R1 = DM(_cnt_stringa_cmd);
 	R1 = R1 + 1;				// incrementa n.ro stringhe
 	DM(_cnt_stringa_cmd) = R1;
+	
+	
+	jump end_wr_run;
+	
+no_data_rd:
+	//debug
+	r0 = 1;
+	r0 = 2;
+	r0 = 3;
 
-no_str_run:
-/*
-	R0 = DM(_Df_min_cr);		// controllo cnt_int
-	R1 = DM(_cnt_int);
-	comp(R1,R0);
-	if le jump Rd_cycle;
-	R0 = 1;
-	DM(_blocco_ricevuto) = R0;
-	R0 = 0;
-	DM(_cnt_int) = R0;
-*/
+
 end_wr_run:
 
 // --- Write_Usb

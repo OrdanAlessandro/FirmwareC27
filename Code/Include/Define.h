@@ -7,10 +7,12 @@
 //
 // ----------------------------------------------------------------
 
-#define DATA_LOADER			20260901
+#define DATA_LOADER			20261215
 
 //Definito in data 20250228 per ridurre la dimensione della flash!
 #define COMPACT_MEMORY
+
+#define PLC_MODBUS_ADDRESS	1
 
 // configura gruppo mandrino (cgm)
 
@@ -126,9 +128,7 @@
 //TOT = 33816 byte su una memoria disponibile di 65.535 ==> almeno 30000 byte disponibili
 
 //Al 24/08/2026 sarebbe possibile recuperare il 50% dell'area parametri e il 50% dell'area residenti per un totale di 98302 byte
-
-											
-											
+				
 #define M_FIRST_SUBPROGRAM		9001
 #define	M_HOMING				9001
 #define	M_FINE_JOG				9002
@@ -172,6 +172,22 @@
 
 //Aggiornare l'indice dell'ultimo sottoprogramma!!!!
 #define M_LAST_SUBPROGRAM		9034
+
+
+
+//Spazio Vettori ISO
+
+
+#define SPAZIO_SEG_VECT	(0x00820000-0x00478b74) //Da LDF					
+#define SPAZIO_VETTORI_ISO (SPAZIO_SEG_VECT-SPAZIOXPGR-SPAZIOXREF)
+	
+// area vettori. 3830924 word 32bit, utilizzati dai reference, dai sottoprogrammi e dalla memoria vettori:
+// reference+sottoprogrammi = 31744 word da 32bit
+// ==> nro_max_vettori = floor((3830924-31744)/sizeofvect) = 77534
+
+#define	nro_max_vettori		(SPAZIO_VETTORI_ISO/sizeofvect) //77500				
+#define	limite_max_vettori	(nro_max_vettori-100)	// limite max n.ro di vettori in fifo
+
 
 //-----------------------------------------------
 //- 		define.h 							-
@@ -383,24 +399,27 @@
 
 // ------------------------------------------- opzioni
 
-#define	opt_dvl			0x000001			// disabilita volantino
-#define	opt_vis			0x000002			// velocita' in mm/sec
-#define	opt_ssp			0x000004			// salva sempre pos iniziali
-#define	opt_wmap		0x000008			// disabilita warm-up
-#define	opt_rpe			0x000010			// ripristino da emergenza
-#define	opt_dTv			0x000020			// disabilita selezione T da volantino
-#define	opt_Map			0x000040			// abilita mappatura
-#define	opt_SpF			0x000080			// salva parametri in flash
-#define	opt_mop			0x000100			// modalità operatore
-#define	opt_GB			0x000200			// abilita filtro GB
-#define opt_conferma		0x000800			// richiesta conferma messaggi di errore
-#define opt_no_pause_alarm 	0x002000			// disabilita la modalità di allarme in pausa (livello liquido, vuoto, ecc)
-#define opt_no_svp			0x008000			// disabilita lo svincolo da pausa
-#define	opt_abil_timer_produzione 	0x010000	// abilita invio timer produzione
-#define	ex_opt_timer_cumulativi 		0x020000	// i timer sono cumulativi, altimenti azzerati ad ogni ciclo
-#define opt_autoclear_iso			0x040000	// cancella automaticamente il file iso al termine del run
-#define opt_collision_box			0x080000	// abilita controllo collisioni
-
+#define	opt_dvl						0x00000001			// disabilita volantino
+#define	opt_vis						0x00000002			// velocita' in mm/sec
+#define	opt_ssp						0x00000004			// salva sempre pos iniziali
+#define	opt_wmap					0x00000008			// disabilita warm-up
+#define	opt_rpe						0x00000010			// ripristino da emergenza
+#define	opt_dTv						0x00000020			// disabilita selezione T da volantino
+#define	opt_Map						0x00000040			// abilita mappatura
+#define	opt_SpF						0x00000080			// salva parametri in flash
+#define	opt_mop						0x00000100			// modalità operatore
+#define	opt_GB						0x00000200			// abilita filtro GB
+//#define opt_laser_ex				0x00000400			(ex opt_laser_ex FDC)
+#define opt_conferma				0x00000800			// richiesta conferma messaggi di errore
+//#define opt_start_home			0x00001000			// lo start fa solo stop da operatore e home, non avvia lavorazione
+#define opt_no_pause_alarm 			0x00002000			// disabilita la modalità di allarme in pausa (livello liquido, vuoto, ecc)
+#define opt_no_svp					0x00008000			// disabilita lo svincolo da pausa
+#define	opt_abil_timer_produzione 	0x00010000	// abilita invio timer produzione
+#define	ex_opt_timer_cumulativi 	0x00020000	// i timer sono cumulativi, altimenti azzerati ad ogni ciclo
+#define opt_autoclear_iso			0x00040000	// cancella automaticamente il file iso al termine del run
+#define opt_collision_box			0x00080000	// abilita controllo collisioni
+//#define opt_g54_ext				0x00100000	// abilita estensione G54
+#define opt_next					0x00200000
 
 // ------------------------------------------- allarmi
 
@@ -735,15 +754,6 @@
 #define	idx_AccArresto		36
 #define	idx_AccArresto_inv	37
 #define idx_SpContatto		38		// ascissa vettore al contatto su movimento ricerca contatto probe3D
-
-
-// area vettori. 3830924 word 32bit, utilizzati dai reference, dai sottoprogrammi e dalla memoria vettori:
-// reference+sottoprogrammi = 31744 word da 32bit
-// ==> nro_max_vettori = floor((3830924-31744)/sizeofvect) = 77534
-#define	nro_max_vettori		77500				
-#define	limite_max_vettori	(nro_max_vettori-100)	// limite max n.ro di vettori in fifo
-//#define	nro_min_vettori_seq	4900					// n.ro max di vettori in sequenza
-//#define	nro_min_vettori_exe	5000					// n.ro min di vettori per l'esecuzione
 
 
 // --------------------------------------- indici per accedere alle porte GSB
@@ -1238,6 +1248,7 @@
 #define Rid_F29			26
 #define Rid_F25			27
 #define Rid_par_vel		28	// parametri velocita
+#define	Rid_conf_IO		29	// parametri configurazione IO
 #define Rid_ct			34	// utensile personalizzato
 #define Rid_drm			35	// parametri dati rotazione mandrino
 #define	Rid_procedure	36	// procedure iso
@@ -1852,5 +1863,9 @@ segment("seg_msg") char* name##[]={name##_it,name##_in,name##_sp,name##_te}
 
 #define MAX_UTENSILI 15
 
+#define MAX_MULTIMANDRINO 5
+#define MAX_DAA 4
+#define MAX_G54 20
+#define MAX_CFA 12
 
 #endif

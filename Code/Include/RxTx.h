@@ -20,6 +20,8 @@ enum {
  RxTx_nbk,
  RxTx_nbe,
  
+ RxTx_prc,
+ 
  RxTx_ipa,		// richieste da host
  RxTx_all,
  RxTx_pos,
@@ -180,6 +182,7 @@ enum {
  RxTx_sat,		// satinatrice
  
  RxTx_PRG,		// programma residente
+ RxTx_NSP,		// numero sottoprogrammi
  RxTx_SPR,		// salva prg residenti
  RxTx_RPR,		// richiesta prg
  RxTx_XPR,		// richiesta invio prg

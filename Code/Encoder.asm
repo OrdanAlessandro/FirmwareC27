@@ -199,15 +199,15 @@ cp:	modify (i2, AVL);
 	r3 = trunc f3;
 	
 	//lettura valida?
-	r2 = dm(idx_auxint,i2);
+	r1 = dm(idx_auxint,i2);
 	//se auxint == 0 ==> problema di qualche tipo, dovrebbe contenere il timestamp di esecuzione
-	r2 = pass r2;
+	r1 = pass r1;
 	if eq jump aggiorna_fifo;
 	
-	r2 = r2+r3;
-	r3 = dm(_time_counter);
+	r2 = dm(_time_counter);
+	r2 = r2-r1;
 	
-	comp(r3,r2);
+	comp(r2,r3);
 	if lt jump fifo_update_end;
 	
 	//Da aggiornare!

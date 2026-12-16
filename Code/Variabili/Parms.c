@@ -28,17 +28,17 @@ segment("dm_sdram")	float	cpi_R;
 // [Configurazione assi] -------------------------------
 
 
-segment("seg_par")	CFG_ASSI cfg_ax[12];
+segment("seg_par")	CFG_ASSI cfg_ax[MAX_CFA];
 
-segment("dm_sdram") CFG_ASSI cfg_ax_R[12];
+segment("dm_sdram") CFG_ASSI cfg_ax_R[MAX_CFA];
 
 
 // [posizioni iniziali predefinite] ------------------
 
 
-segment("seg_par")	POSG	G54[20];
+segment("seg_par")	POSG	G54[MAX_G54];
 
-segment("dm_sdram") POSG	G54_R[20];
+segment("dm_sdram") POSG	G54_R[MAX_G54];
 
 
 // [preset utensile] ---------------------------------
@@ -122,9 +122,9 @@ segment("dm_sdram") int 	cgd_R;
 // [multi mandrino] ----------------------------------
 
 
-segment("seg_par")	MULTI_MANDRINO	MMandrino[5];
+segment("seg_par")	MULTI_MANDRINO	MMandrino[MAX_MULTIMANDRINO];
 
-segment("dm_sdram") MULTI_MANDRINO	MMandrino_R[5];
+segment("dm_sdram") MULTI_MANDRINO	MMandrino_R[MAX_MULTIMANDRINO];
 
 
 // [multi incisione] ---------------------------------
@@ -380,7 +380,7 @@ segment("seg_par")	float	probe_zrapido;
 segment("seg_par")	float	probe_zlimite;
 segment("seg_par")	float	probe_zsic;
 segment("seg_par")	float	probe_tolleranza_ricerca_centro;
-segment("seg_par")	DAA		daa_data[4];
+segment("seg_par")	DAA		daa_data[MAX_DAA];
 
 segment("dm_sdram")	int		probe_flag_R;
 segment("dm_sdram")	int		probe_addr_R;
@@ -391,7 +391,7 @@ segment("dm_sdram")	float	probe_zrapido_R;
 segment("dm_sdram")	float	probe_zlimite_R;
 segment("dm_sdram")	float	probe_zsic_R;
 segment("dm_sdram")	float	probe_tolleranza_ricerca_centro_R;
-segment("dm_sdram")	DAA		daa_data_R[4];
+segment("dm_sdram")	DAA		daa_data_R[MAX_DAA];
 
 
 // [Satinatrice] ---------------------------------------

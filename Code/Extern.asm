@@ -26,7 +26,7 @@
 	
 // E -----------------------
 .extern _exit_int, _ERASE_CHIP,
-		_EN_HL_port, _EN_XY_port, _EN_ZK_port,_arresta_movimento,_acc_arresto,_IntFA2,_exit_aux,_foo;
+		_EN_HL_port, _EN_XY_port, _EN_ZK_port,_arresta_movimento,_acc_arresto,_IntFA2,_foo;
 
 // F -----------------------
 .extern _fb, _flag_extr, _flag_fifo_iso, _flag_move, _flag_host, _flag_run_int, _flash_prg, _flash_write,  _flash_tmp,

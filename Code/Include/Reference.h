@@ -520,13 +520,15 @@
 #define CHK_PROBE3D_PRESET	CHK_SENSORE_PRESET
 
 
+#define	CHK_CAGE_DW					Read_IO(251)
+#define DEFINED_CHK_CAGE_DW			Check_Reference_Valido(251)
+#define	CHK_CAGE_UP					Read_IO(252)
+#define DEFINED_CHK_CAGE_UP			Check_Reference_Valido(252)
+
+
 //ATTENZIONE!!!!! AL MOMENTO NUMERO MASSIMO DI REFERENCE = 512
 
 
-#define	CHK_CAGE_DW					false//Read_IO(371)
-#define DEFINED_CHK_CAGE_DW			false//Check_Reference_Valido(371)
-#define	CHK_CAGE_UP					false//Read_IO(372)
-#define DEFINED_CHK_CAGE_UP			false//Check_Reference_Valido(372)
 
 #define	SET_CAGE_RESET_ON			//Write_IO(369)					//Attiva reset conteggio calibro lineare
 #define	SET_CAGE_RESET_OFF			//Write_NOT_IO(369)				//Attiva reset conteggio calibro lineare
